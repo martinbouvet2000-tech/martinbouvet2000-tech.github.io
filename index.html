@@ -2,223 +2,84 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Martin Bouvet — I build AI systems that work while I don't</title>
-<meta name="description" content="Portfolio of Martin Bouvet, business student at emlyon who studied generative and agentic AI at Oxford. AI agents, a second brain that works overnight, and products shipped from market thesis to code.">
-<meta property="og:title" content="Martin Bouvet — I build AI systems that work while I don't">
-<meta property="og:description" content="AI agents, a second brain that works overnight, and products shipped from market thesis to code.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Martin Bouvet, AI systems and products</title>
+<meta name="description" content="I design and run Founder OS, a company of AI agents with a chain of command, budgets and human approval. Case studies, real numbers and honest limits.">
+<link rel="canonical" href="https://martinbouvet2000-tech.github.io/">
+<link rel="alternate" hreflang="en" href="https://martinbouvet2000-tech.github.io/">
+<link rel="alternate" hreflang="fr" href="https://martinbouvet2000-tech.github.io/fr/">
+<link rel="alternate" hreflang="x-default" href="https://martinbouvet2000-tech.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://martinbouvet2000-tech.github.io/assets/og.png">
+<meta property="og:title" content="Martin Bouvet, AI systems and products">
+<meta property="og:description" content="I design and run Founder OS, a company of AI agents with a chain of command, budgets and human approval. Case studies, real numbers and honest limits.">
+<meta property="og:url" content="https://martinbouvet2000-tech.github.io/">
+<meta property="og:image" content="https://martinbouvet2000-tech.github.io/assets/og-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://martinbouvet2000-tech.github.io/assets/og.png">
-<meta property="og:url" content="https://martinbouvet2000-tech.github.io/">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
-<link rel="icon" href="assets/favicon.svg">
+<meta name="theme-color" content="#1d2f6f">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=f78e791b">
 </head>
-<body>
-<nav class="nav"><div class="wrap">
-  <a class="brand" href="./">martin<b>@</b>bouvet</a>
-  <ul>
-    <li><a href="#work">Work</a></li>
-    <li class="hide-s"><a href="#business">Business</a></li>
-    <li class="hide-s"><a href="#more">More</a></li>
-    <li><a href="#about">About</a></li>
-  </ul>
-  <button class="theme-btn" aria-label="Toggle theme">☾</button>
-</div></nav>
-
-<header class="hero"><div class="wrap hero-grid">
-  <div>
-    <span class="kicker status-line"><i class="dot" aria-hidden="true"></i>System 01 — online · Martin Bouvet</span>
-    <h1>I build AI systems that work <em>while I don't.</em></h1>
-    <p class="lede">I'm a business student at emlyon who studied LLMs, generative and agentic AI at Oxford. I treat AI agents as a team: they capture what I learn, consolidate it at night, write code with me and ship products. This page is the proof.</p>
-    <div class="cta">
-      <a class="btn primary" href="#work">See the work ↓</a>
-      <a class="btn" href="https://github.com/martinbouvet2000-tech" target="_blank" rel="noopener">GitHub ↗</a>
+<body class="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./" aria-label="Martin Bouvet, home">Martin Bouvet</a>
+  <nav>
+    <a href="./#work">Work</a>
+    <a href="./#about">About</a>
+    <a href="#contact">Contact</a>
+    <a class="lang" href="fr/" hreflang="fr" lang="fr">Français</a>
+  </nav>
+</div></header>
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <h1>I run a small company of AI agents. Ask it something.</h1>
+    <p class="intro">44 agents designed, 17 active, one window each. Pick a question and watch who answers it, how long it takes and what it costs.</p>
+  </div>
+  <div class="wrap deskw">
+    <div class="desk">
+      <div class="ask" role="group" aria-label="Pick a question"><button type="button" data-q="0" aria-pressed="false">What is due this week?</button><button type="button" data-q="1" aria-pressed="false">What is working capital?</button><button type="button" data-q="2" aria-pressed="false">Prepare the slides for my oral</button></div>
+      <div class="out" id="out">
+        <p class="idle">The lit windows are the agents switched on.</p>
+        <div class="run" hidden><p class="clock"><b id="clock">0.0</b> s <span id="speed"></span></p><div><p class="route" id="route"></p><p class="step" id="step"></p></div></div>
+        <div class="ans" id="ans" aria-live="polite"></div>
+      </div>
     </div>
   </div>
-  <div class="dial-box reveal">
-    <svg class="dial" viewBox="0 0 400 400" role="img" aria-label="24-hour dial showing when my automated systems run, with the current Paris time"></svg>
-    <ul class="legend" aria-label="Scheduled systems, Paris time"></ul>
-  </div>
-</div></header>
-
-<script type="application/json" id="jobs">
-[
-  {"label": "Nightly agent consolidates the day's notes", "at": [0.5]},
-  {"label": "GitHub profile card rebuilds itself", "at": [7.28]},
-  {"label": "Saves pipeline: videos → scored notes", "at": [9, 21]},
-  {"label": "Second brain versioned to GitHub", "at": [23]}
-]
-</script>
-
-<div class="numbers" id="status"><div class="wrap">
-  <div><b data-k="repos">12</b><span>public repositories</span></div>
-  <div><b data-k="tests">605</b><span>tests in public repos</span></div>
-  <div><b data-k="ci">passing</b><span>CI on nightshift</span></div>
-  <div><b data-k="ship">today</b><span>last push to a repo</span></div>
-</div>
-<div class="status-note"><span>Repositories, CI and last push are read live from the GitHub API when this page loads; the test count is declared, from each suite. The same panel as my <a href="https://github.com/martinbouvet2000-tech">GitHub profile header</a>, which rebuilds itself every morning.</span></div>
-</div>
-
-<section class="block" id="work"><div class="wrap">
-  <div class="sec-head">
-    <div><span class="kicker">Selected work</span><h2>Five case studies</h2></div>
-    <p>Two agent systems, two products, and one venture taken from market thesis to a working v0. Each page shows the problem, the architecture, the decisions and honest numbers.</p>
-  </div>
-  <div class="cases">
-    <a class="case wide reveal" href="work/cortex.html">
-      <span class="num">01</span>
-      <span class="kicker">AI product · live</span>
-      <div class="case-art" aria-hidden="true"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid meet">
-<g fill="none" stroke="currentColor" stroke-opacity=".5"><rect x="24" y="30" width="62" height="82" rx="6"/><path d="M36 50h38M36 64h38M36 78h24"/></g>
-<path d="M92 71h36" stroke="var(--accent)" stroke-width="2" marker-end="url(#a1)"/>
-<defs><marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>
-<g fill="none" stroke="var(--accent)"><rect x="136" y="26" width="86" height="42" rx="6"/><rect x="136" y="76" width="86" height="42" rx="6"/></g>
-<g fill="currentColor" font-family="ui-monospace,monospace" font-size="10" opacity=".75"><text x="148" y="51">study sheet</text><text x="148" y="101">10 quizzes</text></g>
-<g fill="none" stroke="currentColor" stroke-opacity=".35"><path d="M230 47h40M230 97h40"/></g>
-<g fill="var(--accent)" opacity=".85"><circle cx="300" cy="47" r="5"/><circle cx="330" cy="72" r="5"/><circle cx="300" cy="97" r="5"/><circle cx="270" cy="72" r="5"/></g>
-<g stroke="var(--accent)" stroke-opacity=".5" fill="none"><path d="M270 72l30-25 30 25-30 25z"/></g>
-<text x="352" y="76" fill="currentColor" opacity=".5" font-family="ui-monospace,monospace" font-size="9">SRS</text></svg></div>
-      <h3>Cortex: course handout in, study system out</h3>
-      <p>Drop in a PDF, get a study sheet, quizzes, spaced repetition and a tutor that only answers from your course. Freemium with Stripe, admin panel you can run from a phone.</p>
-      <div class="meta"><span class="tag live">live</span><span class="tag">Next.js 16</span><span class="tag">Claude</span><span class="tag">Stripe</span><span class="tag">33 tests</span></div>
-      <span class="arrow">Read the case study →</span>
-    </a>
-    <a class="case reveal" href="work/ai-os.html">
-      <span class="num">02</span>
-      <span class="kicker">Agent system · daily</span>
-      <div class="case-art" aria-hidden="true"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid meet">
-<g transform="translate(200,86)">
-<path d="M0 -58 A58 58 0 0 1 41 41" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="20"/>
-<circle r="58" fill="none" stroke="currentColor" stroke-opacity=".35"/>
-<g fill="var(--accent)"><circle cx="-3" cy="-52" r="4"/><circle cx="37" cy="-37" r="4"/><circle cx="52" cy="-3" r="4"/><circle cx="-52" cy="3" r="4"/></g>
-<line x1="0" y1="0" x2="-28" y2="-28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle r="3" fill="currentColor"/>
-<text y="30" text-anchor="middle" fill="currentColor" opacity=".5" font-family="ui-monospace,monospace" font-size="9">NIGHT SHIFT</text></g>
-<g fill="none" stroke="currentColor" stroke-opacity=".4"><rect x="20" y="52" width="48" height="60" rx="5"/><path d="M30 70h28M30 82h28M30 94h16"/></g>
-<g fill="none" stroke="var(--accent)"><rect x="332" y="52" width="48" height="60" rx="5"/><path d="M342 70h28M342 82h28M342 94h28"/></g>
-<path d="M74 82h58M268 82h58" stroke="var(--accent)" stroke-dasharray="4 4" opacity=".8"/></svg></div>
-      <h3>The AI OS: a second brain with a night shift</h3>
-      <p>Saved videos become scored notes twice a day; an agent consolidates them at 00:30; my other agents search it before answering.</p>
-      <div class="meta"><span class="tag live">open source</span><span class="tag">Python 8.3k lines</span><span class="tag">Claude Code</span><span class="tag">Obsidian</span></div>
-      <span class="arrow">Read the case study →</span>
-    </a>
-    <a class="case reveal" href="work/hao.html">
-      <span class="num">03</span>
-      <span class="kicker">Agent system · prototype</span>
-      <div class="case-art" aria-hidden="true"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid meet">
-<g stroke="currentColor" stroke-opacity=".4" fill="none"><path d="M200 46v18M120 100V82h160v18"/></g>
-<g fill="none" stroke="var(--accent)"><rect x="160" y="18" width="80" height="28" rx="6"/></g>
-<g fill="none" stroke="currentColor" stroke-opacity=".6"><rect x="80" y="100" width="80" height="28" rx="6"/><rect x="240" y="100" width="80" height="28" rx="6"/></g>
-<g fill="currentColor" font-family="ui-monospace,monospace" font-size="9" opacity=".8"><text x="176" y="36">CEO · 10</text><text x="100" y="118">agent · 3</text><text x="260" y="118">agent · 4</text></g>
-<g fill="var(--accent)"><circle cx="120" cy="92" r="3"><animate attributeName="cy" values="92;70;70" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0" dur="3s" repeatCount="indefinite"/></circle></g>
-<text x="214" y="74" fill="var(--accent)" font-family="ui-monospace,monospace" font-size="9" opacity=".9">escalate ↑</text></svg></div>
-      <h3>HAO: agents with a chain of command</h3>
-      <p>LLM agents organised like a company. They decide, use tools, and escalate to their manager when their confidence is too low.</p>
-      <div class="meta"><span class="tag">TypeScript</span><span class="tag">3 LLM providers</span><span class="tag">55 tests</span></div>
-      <span class="arrow">Read the case study →</span>
-    </a>
-    <a class="case reveal" href="work/nous-deux.html">
-      <span class="num">04</span>
-      <span class="kicker">Product · live · open source</span>
-      <div class="case-art" aria-hidden="true"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid meet">
-<g fill="none" stroke="currentColor" stroke-opacity=".5"><circle cx="110" cy="75" r="34"/><path d="M110 75V54M110 75l14 10"/></g>
-<g fill="none" stroke="var(--accent)"><circle cx="290" cy="75" r="34"/><path d="M290 75V58M290 75l-16 8"/></g>
-<path d="M148 75h104" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="5 5"/>
-<g fill="var(--accent)"><circle cx="200" cy="75" r="4"><animate attributeName="cx" values="152;248;152" dur="4s" repeatCount="indefinite"/></circle></g>
-<g fill="currentColor" opacity=".55" font-family="ui-monospace,monospace" font-size="9"><text x="88" y="128">RLS on every table</text><text x="252" y="128">48 h retention</text></g></svg></div>
-      <h3>Nous Deux: warm product, paranoid backend</h3>
-      <p>A private space for long-distance couples. Row-level security on every table, content-free notifications, 48-hour location retention.</p>
-      <div class="meta"><span class="tag live">live</span><span class="tag">React 19</span><span class="tag">Supabase</span><span class="tag">430 tests</span></div>
-      <span class="arrow">Read the case study →</span>
-    </a>
-    <a class="case reveal" href="work/diavie.html">
-      <span class="num">05</span>
-      <span class="kicker">Business × product · live</span>
-      <div class="case-art" aria-hidden="true"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid meet">
-<g stroke="currentColor" stroke-opacity=".4" fill="none"><path d="M40 90h320"/></g>
-<g font-family="ui-monospace,monospace" font-size="9" fill="currentColor" opacity=".65"><text x="34" y="112">thesis</text><text x="140" y="112">rules</text><text x="236" y="112">MVP</text><text x="322" y="112">evidence</text></g>
-<g fill="none" stroke="var(--accent)"><rect x="128" y="52" width="10" height="38" rx="3"/><rect x="224" y="52" width="10" height="38" rx="3"/><rect x="320" y="52" width="10" height="38" rx="3"/></g>
-<g fill="var(--accent)"><circle cx="46" cy="90" r="5"/></g>
-<path d="M52 90h70" stroke="var(--accent)" stroke-width="2"/>
-<text x="150" y="44" fill="currentColor" opacity=".55" font-family="ui-monospace,monospace" font-size="9">gates before code</text></svg></div>
-      <h3>Diavie: regulation read before code written</h3>
-      <p>A French companion for people living with diabetes. Mapped against EU medical-device rules first, local-first by design, gated by evidence.</p>
-      <div class="meta"><span class="tag live">live</span><span class="tag">€0 to run</span><span class="tag">PWA</span></div>
-      <span class="arrow">Read the case study →</span>
-    </a>
-  </div>
+  <div class="cityw"><svg class="far" viewBox="0 0 1440 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 106H48V78H96V92H144V50H192V50H240V100H288V66H336V22H384V84H432V58H480V94H528V40H576V74H624V104H672V54H720V12H768V12H816V82H864V96H912V44H960V70H1008V88H1056V30H1104V62H1152V102H1200V76H1248V48H1296V90H1344V68H1392V98H1440V140H0z"/></svg><div class="wrap"><div class="city" id="city" role="img" aria-label="Skyline of Founder OS: each building is a section, each window an agent."><div class="b service" data-id="db" style="--cols:2"><div class="face"><i class="door"></i></div><span class="name">Database</span></div><div class="b service" data-id="desk" style="--cols:2"><div class="face"><i class="door"></i></div><span class="name">Fast desk</span></div><div class="b" data-id="patron" style="--cols:2"><div class="face"><i class="on"></i></div><span class="name">Chief</span></div><div class="b" data-id="business" style="--cols:3"><div class="face"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div><span class="name">Business</span></div><div class="b" data-id="school" style="--cols:2"><div class="face"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div><span class="name">School</span></div><div class="b" data-id="studio" style="--cols:2"><div class="face"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><span class="name">Design</span></div><div class="b" data-id="documents" style="--cols:1"><div class="face"><i class="on"></i><i class="on"></i><i class="on"></i></div><span class="name">Documents</span></div><div class="b" data-id="arsenal" style="--cols:3"><div class="face"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="name">Research</span></div><div class="b" data-id="tooling" style="--cols:2"><div class="face"><i></i><i></i><i></i><i></i></div><span class="name">Tooling</span></div><div class="b" data-id="knowledge" style="--cols:1"><div class="face"><i></i><i></i></div><span class="name">Notes</span></div><div class="b" data-id="projects" style="--cols:1"><div class="face"><i></i><i></i></div><span class="name">Projects</span></div><div class="b" data-id="operations" style="--cols:1"><div class="face"><i></i><i></i></div><span class="name">Finance</span></div><div class="b" data-id="doctor" style="--cols:1"><div class="face"><i class="on"></i></div><span class="name">Doctor</span></div></div></div></div>
+</section>
+<p class="note wrap">A replay with example answers, not a live call. 21 s is a measured median from October 2026. The two shorter times are what those routes were designed for.</p>
+<section class="wrap featured" id="work">
+  <div class="lead"><h2>Three systems, one idea</h2><p>Machines should do the work, prove they did it, and stop at the point where a person has to decide.</p></div>
+  <article class="feat founder-os"><div class="txt"><p class="what">Founder OS</p><h3>The slow part was a lock, not the model</h3><p>I measured 76 real exchanges before changing anything. The model answered in reasonable time. Requests were waiting in line behind a lock shared by every agent. So I split the lock, then built three routes so that easy questions never reach the expensive one.</p><p><a class="more" href="work/founder-os.html">Read the case study<span class="vh">: Founder OS</span></a></p></div><figure class="fig bars"><figcaption>Time to answer before the fix, 76 exchanges</figcaption><div class="bar"><span>Half of the answers</span><b style="--v:21"><em>21 s</em></b></div><div class="bar"><span>Three quarters</span><b style="--v:55"><em>55 s</em></b></div><div class="bar"><span>Nine out of ten</span><b style="--v:103"><em>103 s</em></b></div><p class="target">Target for nine out of ten: 45 s</p></figure></article>
+  <article class="feat talos"><div class="txt"><p class="what">Talos</p><h3>Ask out loud, hear the answer</h3><p>Talos is the voice of the same system. I speak to Siri, the question travels over a private network to my own computer, and the answer comes back spoken. If it needs more than 25 seconds, Talos says so and finishes on Telegram.</p><p><a class="more" href="work/talos.html">Read the case study<span class="vh">: Talos</span></a></p></div><figure class="fig talk"><p class="me">Hey Siri, call Talos.</p><p class="it">Listening.</p><p class="me">What is due tomorrow?</p><p class="it">Nothing tomorrow. The marketing case is due Thursday.</p><figcaption>Example exchange. The aim set before the first line of code: a simple question answered aloud in under 10 seconds.</figcaption></figure></article>
+  <article class="feat nightshift"><div class="txt"><p class="what">Nightshift</p><h3>22 nights out of 37</h3><p>Nightshift turns what I watch and read into scored notes, then an agent links them overnight. Its logs reported no problem, so I compared them with the calendar. Fifteen had produced nothing. I published the count, the causes and the fixes.</p><p><a class="more" href="work/nightshift.html">Read the case study<span class="vh">: Nightshift</span></a></p></div><figure class="fig nights"><div class="grid" aria-hidden="true"><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n1"></i><i class="n1"></i><i class="n1"></i><i class="n1"></i><i class="n1"></i><i class="n2"></i><i class="n2"></i><i class="n2"></i><i class="n2"></i><i class="n2"></i><i class="n2"></i><i class="n2"></i><i class="n2"></i><i class="n2"></i><i class="n2"></i></div><ul><li><i class="n0"></i><b>22</b> Report delivered</li><li><i class="n1"></i><b>5</b> Started, delivered nothing</li><li><i class="n2"></i><b>10</b> Never started</li></ul><figcaption>21 August to 26 September 2026, grouped by outcome</figcaption></figure></article>
+</section>
+<section class="wrap products">
+  <div class="lead"><h2>Products</h2><p>Built from the first page of strategy to the deployed app.</p></div>
+  <div class="shelf"><a class="product cortex" href="work/cortex.html"><div class="frame"><img src="assets/img/cortex.webp" width="1600" height="1000" alt="Cortex showing a study sheet for a constitutional law course" loading="lazy"></div><h3>Cortex</h3><p>A course handout becomes a study sheet, a quiz and a tutor that only knows that course.</p></a><a class="product nous-deux" href="work/nous-deux.html"><div class="frame"><img src="assets/img/awy.webp" width="780" height="1560" alt="Awy home screen with two clocks and a countdown to the next reunion" loading="lazy"></div><h3>Awy</h3><p>A private space for couples who live apart, with the privacy rules inside the database.</p></a><a class="product diavie" href="work/diavie.html"><div class="frame"><img src="assets/img/diavie.webp" width="1600" height="1000" alt="Diavie home page with a food journal on a phone" loading="lazy"></div><h3>Diavie</h3><p>Daily life with diabetes, in French. The regulation was read before the code was written.</p></a></div>
+  <h3 class="alsoh">Also built</h3>
+  <ul class="also"><li><a href="work/hao.html">HAO</a><span>Agents that escalate to their manager when their confidence drops below a threshold. Runs on hosted or local models.</span></li><li><a href="ville/">The city</a><span>Founder OS as a map you can turn. Windows light up only when an agent worked that day.</span></li><li><a href="https://martinbouvet2000-tech.github.io/podium/">Podium</a><span>An index of the year’s fashion weeks, show by show.</span></li><li><a href="https://martinbouvet2000-tech.github.io/aurelia-masque/">Aurélia</a><span>Storefront and Shopify theme for a concept brand of LED face masks.</span></li><li><a href="https://martinbouvet2000-tech.github.io/code-examen/">Code Examen</a><span>A revision app for the French driving theory test.</span></li><li><a href="https://github.com/martinbouvet2000-tech/business-idea-radar">Business Idea Radar</a><span>Reads Reddit for recurring problems and ranks the ideas behind them.</span></li></ul>
+</section>
+<section class="where"><div class="wrap">
+  <div class="lead"><h2>What runs where</h2><p>I would rather say this plainly than let the word “AI” do the talking.</p></div>
+  <div class="split"><div><h3>On my own computer</h3><ul><li>The scheduler, the mailboxes and the database</li><li>Routing: deciding which question needs a model at all</li><li>Speech to text, with Whisper</li><li>Search across the notes</li></ul></div><div><h3>In the cloud</h3><ul><li>The agents’ reasoning, with Claude in three sizes: small to sort, medium to manage, large to make and review</li></ul></div><div class="nextq"><h3>What I want to find out next</h3><p>Which of those tiers a local model could take over, starting with the fast desk: short questions, no tools, a clear fallback when it is unsure. In an earlier project, moving agents from rate-limited free models to a local one cut a run from over 20 minutes to about one.</p></div></div>
 </div></section>
-
-<section class="block" id="business" style="background:var(--bg-2);border-block:1px solid var(--line)"><div class="wrap">
-  <div class="sec-head">
-    <div><span class="kicker">From market thesis to working product</span><h2>The business side</h2></div>
-    <p>Code is half the job. The other half is finding who pays, for what, and packaging it. No paying customers yet; here is what's on the table.</p>
-  </div>
-  <div class="biz">
-    <article class="reveal">
-      <span class="kicker">Active offer</span>
-      <h3>E-invoicing readiness audit</h3>
-      <p>France is rolling out mandatory e-invoicing: receiving from September 2026, issuing from September 2027. I'm packaging a fixed-price audit that gets small shops and craftspeople in Lyon ready before penalties apply.</p>
-    </article>
-    <article class="reveal">
-      <span class="kicker">Productised service</span>
-      <h3>AI Second Brain kit</h3>
-      <p>The system behind my own AI OS, turned into a deliverable: a vault template, a timed delivery checklist and a client guide, priced as a one-off service.</p>
-    </article>
-    <article class="reveal">
-      <span class="kicker">Opportunity scouting</span>
-      <h3><a href="https://github.com/martinbouvet2000-tech/business-idea-radar">Business Idea Radar</a></h3>
-      <p>Scans Reddit for recurring pain points and ranks them as business opportunities, with an optional Claude check. How I look for problems worth solving.</p>
-    </article>
-  </div>
-</div></section>
-
-<section class="block" id="more"><div class="wrap">
-  <div class="sec-head">
-    <div><span class="kicker">Also built</span><h2>More projects</h2></div>
-  </div>
-  <div class="filters" role="group" aria-label="Filter projects">
-    <button data-f="all" aria-pressed="true">All</button>
-    <button data-f="agents" aria-pressed="false">AI &amp; agents</button>
-    <button data-f="product" aria-pressed="false">Products</button>
-    <button data-f="learning" aria-pressed="false">Education</button>
-    <button data-f="business" aria-pressed="false">Business</button>
-  </div>
-  <ul class="other">
-    <li data-cat="learning product"><b>Oral PASS prep</b><span>Revision app for medical school orals: question banks, infographics, progress synced across devices with Firebase.</span><a href="https://martinbouvet2000-tech.github.io/Citation/">live ↗</a></li>
-    <li data-cat="learning product"><b>Code Examen</b><span>Offline-first driving-test quiz. Installable PWA, works without network.</span><a href="https://martinbouvet2000-tech.github.io/code-examen/">live ↗</a></li>
-    <li data-cat="agents business"><b>Business Idea Radar</b><span>Reddit pain-point scanner with a Streamlit dashboard and an optional Claude check.</span><a href="https://martinbouvet2000-tech.github.io/business-idea-radar/">live ↗</a></li>
-    <li data-cat="product business"><b>Aurélia</b><span>E-commerce brand for LED light-therapy masks: Shopify theme and landing page.</span><a href="https://martinbouvet2000-tech.github.io/aurelia-masque/">live ↗</a></li>
-    <li data-cat="agents"><b>Forge</b><span>Turns a raw thought into a strong prompt through a 6-step pipeline: intent, clarify, assemble, red-team, score.</span><a class="mute">local</a></li>
-    <li data-cat="agents"><b>Self-improving skills</b><span>A loop that scores my Claude Code skills on 10 dimensions and keeps only the changes that improve them (adapted from an open-source project).</span><a class="mute">local</a></li>
-    <li data-cat="agents"><b>Self-updating GitHub profile</b><span>A GitHub Action rebuilds my profile card from the GitHub API every morning. No third-party service.</span><a href="https://github.com/martinbouvet2000-tech/martinbouvet2000-tech">source ↗</a></li>
-  </ul>
-</div></section>
-
-<section class="block" id="about" style="border-top:1px solid var(--line)"><div class="wrap about">
-  <div class="reveal">
-    <span class="kicker">About</span>
-    <p class="big">Business student by day, builder by night. I care about one question: <em>what does this create, for whom, and is it worth paying for?</em></p>
-  </div>
-  <ol class="timeline reveal">
-    <li><time>Oxford</time><span>Studied LLMs, generative and agentic AI.</span></li>
-    <li><time>Feb 2026</time><span>First commit. Started shipping with AI agents.</span></li>
-    <li><time>Summer 2026</time><span>Nous Deux, Cortex, Diavie and the AI OS go live.</span></li>
-    <li><time>Sep 2026</time><span>Global BBA at emlyon business school, Lyon. Launching the e-invoicing audit.</span></li>
-    <li><time>Now</time><span>Open to conversations about AI automation for small businesses.</span></li>
-  </ol>
-</div></section>
-
-<footer><div class="wrap">
-  <span>© 2026 Martin Bouvet · Lyon, France</span>
-  <span><a href="https://github.com/martinbouvet2000-tech">github ↗</a></span>
-  <span>Hand-built, no framework, no tracker.</span>
+<section class="wrap about" id="about">
+  <h2>About</h2>
+  <div><p>I study business at emlyon, in the first year of the Global BBA in Lyon. I started building in February 2026.</p><p>I design the architecture, write the specifications and build with Claude Code. I decide what gets built, how it can fail and how we will know, and I read what the numbers say afterwards.</p><p>I am looking for a two-month internship in June and July 2027, on the business side of AI or cybersecurity.</p></div>
+  <dl><div><dt>Now</dt><dd>Global BBA, emlyon business school, since September 2026</dd></div><div><dt>Before</dt><dd>EF Education First, Oxford, 2025 to 2026: economics and global affairs in English, first in class</dd></div><div><dt>Languages</dt><dd>French, native. English, C1</dd></div><div><dt>Certificates</dt><dd>Google AI Professional, Google Cloud Introduction to Generative AI, Le Wagon Generative AI</dd></div><div><dt>Team</dt><dd>Rugby captain for three seasons, 2021 to 2024</dd></div></dl>
+</section>
+<script type="application/json" id="data">{"speed":"shown 4 times faster","questions":[{"q":"What is due this week?","route":"Straight from the database","target":["db"],"seconds":0.8,"rate":1,"time":"under 1 s","cost":"no model, €0","steps":["Matching the question","Reading the school calendar"],"a":"Two things: the marketing case on Thursday and the statistics quiz on Friday."},{"q":"What is working capital?","route":"Fast desk, one short call","target":["desk"],"seconds":6,"rate":1,"time":"about 6 s","cost":"about $0.03","steps":["General knowledge, no private data needed","One call to a mid-size model, no tools","If it is unsure, it hands over to the chief"],"a":"The cash a business has tied up between paying its suppliers and being paid by its customers."},{"q":"Prepare the slides for my oral","route":"The chief, then a section","target":["patron","documents"],"seconds":21,"rate":4,"time":"21 s","cost":"within a daily budget","steps":["The chief reads the request and its context","It picks the section that owns the job","Documents opens a brief: grading criteria, limits, plan"],"a":"Documents has it. You will get the brief to approve before anything is made."}],"lang":"en"}</script>
+<script src="assets/site.js?v=1df90422" defer></script>
+</main>
+<footer id="contact"><div class="wrap">
+  <h2>If one of these made you curious, let’s talk.</h2>
+  <p class="links"><a class="btn" href="https://www.linkedin.com/in/martin-bouvet-2465973aa">Martin Bouvet on LinkedIn</a><a class="btn quiet" href="https://github.com/martinbouvet2000-tech">Code on GitHub</a></p>
+  <p class="small">No tracker, no cookies. Last updated December 2026.</p>
 </div></footer>
-<script src="assets/main.js"></script>
 </body>
 </html>

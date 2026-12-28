@@ -2,81 +2,54 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Diavie — from market thesis to working product · Martin Bouvet</title>
-<meta name="description" content="Case study: Diavie, a French-language companion for people living with diabetes. Regulation mapped before code, local-first by design, validation gates before any heavy build.">
-<meta property="og:title" content="Diavie — from market thesis to working product · Martin Bouvet">
-<meta property="og:description" content="Case study: Diavie, a French-language companion for people living with diabetes. Regulation mapped before code, local-first by design, validation gates before any heavy build.">
-<meta property="og:type" content="article">
-<meta property="og:image" content="https://martinbouvet2000-tech.github.io/assets/og.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diavie, Martin Bouvet</title>
+<meta name="description" content="Daily life with diabetes, in French. The regulation was read before the code was written.">
+<link rel="canonical" href="https://martinbouvet2000-tech.github.io/work/diavie.html">
+<link rel="alternate" hreflang="en" href="https://martinbouvet2000-tech.github.io/work/diavie.html">
+<link rel="alternate" hreflang="fr" href="https://martinbouvet2000-tech.github.io/fr/work/diavie.html">
+<link rel="alternate" hreflang="x-default" href="https://martinbouvet2000-tech.github.io/work/diavie.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Diavie, Martin Bouvet">
+<meta property="og:description" content="Daily life with diabetes, in French. The regulation was read before the code was written.">
+<meta property="og:url" content="https://martinbouvet2000-tech.github.io/work/diavie.html">
+<meta property="og:image" content="https://martinbouvet2000-tech.github.io/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://martinbouvet2000-tech.github.io/assets/og.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css">
-<link rel="icon" href="../assets/favicon.svg">
+<meta name="theme-color" content="#1d2f6f">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=f78e791b">
 </head>
-<body>
-<nav class="nav"><div class="wrap">
-  <a class="brand" href="../">martin<b>@</b>bouvet</a>
-  <ul><li><a href="../#work">Work</a></li><li class="hide-s"><a href="../#business">Business</a></li><li><a href="../#about">About</a></li></ul>
-  <button class="theme-btn" aria-label="Toggle theme">☾</button>
-</div></nav>
-
-<header class="cs-hero"><div class="wrap">
-  <span class="kicker">Case study 05 · Business × product</span>
-  <h1>Diavie</h1>
-  <p class="lede">A French-language daily companion for people living with diabetes: a content site and a food journal that works offline. The interesting part is what happened <em>before</em> the code.</p>
-  <div class="cta">
-    <a class="btn primary" href="https://martinbouvet2000-tech.github.io/Diabete/" target="_blank" rel="noopener">Visit the site ↗</a>
-    <a class="btn" href="https://martinbouvet2000-tech.github.io/Diabete/app/" target="_blank" rel="noopener">Try the journal ↗</a>
-  </div>
-  <dl class="cs-facts">
-    <div><dt>Role</dt><dd>Strategy, product, build</dd></div>
-    <div><dt>For</dt><dd>French-speaking people with diabetes</dd></div>
-    <div><dt>Stack</dt><dd>Vanilla JS · IndexedDB · static generator</dd></div>
-    <div><dt>Status</dt><dd>Live v0, running at €0</dd></div>
-  </dl>
+<body class="case">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../" aria-label="Martin Bouvet, home">Martin Bouvet</a>
+  <nav>
+    <a href="../#work">Work</a>
+    <a href="../#about">About</a>
+    <a href="#contact">Contact</a>
+    <a class="lang" href="../fr/work/diavie.html" hreflang="fr" lang="fr">Français</a>
+  </nav>
 </div></header>
-
-<div class="wrap cs-body">
-  <aside class="cs-toc"><a href="#thesis">Thesis</a><a href="#rules">Rules first</a><a href="#product">Product</a><a href="#gates">Validation gates</a><a href="#numbers">Numbers</a></aside>
-  <article class="prose">
-    <h2 id="thesis">The market thesis</h2>
-    <p>Counting carbohydrates is the main daily pain for people with diabetes, and the leading apps are American: they don't know a French baguette portion from a bagel. A French-first companion, built on trust, has room to exist.</p>
-    <p class="callout">In health, the fastest way to fail is to build first and read the regulation later.</p>
-
-    <h2 id="rules">Rules before code</h2>
-    <ul>
-      <li><strong>Stay outside medical-device rules.</strong> Every feature was checked against the EU Medical Device Regulation (2017/745) before it was written: no dose calculators, no alerts, no interpretation of readings.</li>
-      <li><strong>Local-first by design.</strong> Health data never leaves the device. That keeps the v0 outside French health-data hosting obligations (HDS), costs nothing to run, and earns trust.</li>
-      <li><strong>Official routes only for sensors.</strong> File import first, then Apple Health or Health Connect; no unofficial APIs.</li>
-    </ul>
-
-    <h2 id="product">The product</h2>
-    <ul>
-      <li>A journal for meals, readings, activity and notes.</li>
-      <li>207 French foods with home-style portions, plus barcode scanning through Open Food Facts.</li>
-      <li>Descriptive statistics only, JSON export and a printable report to bring to a doctor.</li>
-      <li>An installable app that works offline.</li>
-      <li>A content site with 7 guides and a “first 90 days” kit, generated by a zero-dependency static builder.</li>
-    </ul>
-
-    <h2 id="gates">Validation gates</h2>
-    <p>Nine strategy documents cover the market, regulation, MVP scope and SEO (7 topic clusters, 50 planned articles). They set six testable hypotheses and three gates. No heavy build happens until the evidence clears the gate in front of it.</p>
-    <p>Honest status: the gates haven't been passed yet, so I don't claim validated demand. What the project shows is the method: thesis, constraints, smallest useful product, then evidence.</p>
-
-    <h2 id="numbers">Numbers</h2>
-    <div class="signals">
-      <div><b>~2</b><span>days, strategy to live v0</span></div>
-      <div><b>€0</b><span>running cost, no backend</span></div>
-      <div><b>9</b><span>strategy documents</span></div>
-    </div>
-  </article>
+<main id="main">
+<header class="chead"><div class="wrap"><h1>Diavie</h1><p class="line">Daily life with diabetes, in French. The regulation was read before the code was written.</p><p class="links"><a class="btn" href="https://martinbouvet2000-tech.github.io/Diabete/">Visit Diavie</a><a class="btn quiet" href="https://martinbouvet2000-tech.github.io/Diabete/app/">Try the journal</a></p></div></header>
+<div class="wrap cbody">
+  <dl class="facts" aria-label="Facts"><div><dt>Role</dt><dd>Strategy, product, build</dd></div><div><dt>Status</dt><dd>First version live</dd></div><div><dt>For</dt><dd>French-speaking people with diabetes</dd></div><div><dt>Built with</dt><dd>Plain JavaScript, stored on the device</dd></div></dl>
+  <figure class="visual"><img src="../assets/img/diavie.webp" width="1600" height="1000" alt="Diavie home page with a food journal on a phone"><figcaption>The public site.</figcaption></figure>
+  <section><h2>The thesis</h2><div><p>Counting carbohydrates is a daily chore, and leading apps do not know what half a baguette weighs. A companion built around French food, and around trust, has room to exist.</p></div></section>
+  <section><h2>Rules before code</h2><div><p>Each feature was checked against the European medical device regulation first. So there is no dose calculator, no alert and no interpretation of readings. Health data stays on the device, which also keeps the running cost at zero.</p></div></section>
+  <section><h2>The product</h2><div><p>A journal for meals, readings and activity, with 207 French foods in household portions. It works offline and prints a report for a doctor. A small site of practical guides brings readers in.</p></div></section>
+  <section><h2>Honest limits</h2><div><p>Six hypotheses and three gates were written before launch. The gates have not been passed yet, so I do not claim that demand is proven.</p></div></section>
+  <dl class="numbers"><div><dt>207</dt><dd>French foods</dd></div><div><dt>€0</dt><dd>running cost</dd></div><div><dt>9</dt><dd>strategy documents before launch</dd></div></dl>
+  <nav class="pn"><a href="../#work">All projects</a><a class="nx" href="hao.html"><span>Next project</span><u>HAO</u></a></nav>
 </div>
-
-<div class="wrap next-cs"><a href="nous-deux.html">← Nous Deux</a><a href="../#business">Next: business work →</a></div>
-<footer><div class="wrap"><span>© 2026 Martin Bouvet</span><a href="https://github.com/martinbouvet2000-tech">github ↗</a></div></footer>
-<script src="../assets/main.js"></script>
+</main>
+<footer id="contact"><div class="wrap">
+  <h2>If one of these made you curious, let’s talk.</h2>
+  <p class="links"><a class="btn" href="https://www.linkedin.com/in/martin-bouvet-2465973aa">Martin Bouvet on LinkedIn</a><a class="btn quiet" href="https://github.com/martinbouvet2000-tech">Code on GitHub</a></p>
+  <p class="small">No tracker, no cookies. Last updated December 2026.</p>
+</div></footer>
 </body>
 </html>

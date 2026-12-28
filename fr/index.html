@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Martin Bouvet, systèmes et produits IA</title>
+<meta name="description" content="Je conçois et fais tourner Founder OS, une entreprise d’agents IA avec une hiérarchie, des budgets et une validation humaine. Études de cas, vrais chiffres et limites assumées.">
+<link rel="canonical" href="https://martinbouvet2000-tech.github.io/fr/">
+<link rel="alternate" hreflang="en" href="https://martinbouvet2000-tech.github.io/">
+<link rel="alternate" hreflang="fr" href="https://martinbouvet2000-tech.github.io/fr/">
+<link rel="alternate" hreflang="x-default" href="https://martinbouvet2000-tech.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Martin Bouvet, systèmes et produits IA">
+<meta property="og:description" content="Je conçois et fais tourner Founder OS, une entreprise d’agents IA avec une hiérarchie, des budgets et une validation humaine. Études de cas, vrais chiffres et limites assumées.">
+<meta property="og:url" content="https://martinbouvet2000-tech.github.io/fr/">
+<meta property="og:image" content="https://martinbouvet2000-tech.github.io/assets/og-fr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1d2f6f">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=f78e791b">
+</head>
+<body class="home">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../fr/" aria-label="Martin Bouvet, accueil">Martin Bouvet</a>
+  <nav>
+    <a href="../fr/#work">Projets</a>
+    <a href="../fr/#about">Profil</a>
+    <a href="#contact">Contact</a>
+    <a class="lang" href="../" hreflang="en" lang="en">English</a>
+  </nav>
+</div></header>
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <h1>Je dirige une petite entreprise d’agents IA. <span class="nb">Posez-lui</span> une question.</h1>
+    <p class="intro">44 agents conçus, 17 actifs, une fenêtre chacun. Choisissez une question et regardez qui répond, en combien de temps et à quel coût.</p>
+  </div>
+  <div class="wrap deskw">
+    <div class="desk">
+      <div class="ask" role="group" aria-label="Choisir une question"><button type="button" data-q="0" aria-pressed="false">Qu’est-ce que je dois rendre cette semaine ?</button><button type="button" data-q="1" aria-pressed="false">C’est quoi un BFR ?</button><button type="button" data-q="2" aria-pressed="false">Prépare les diapos de mon oral</button></div>
+      <div class="out" id="out">
+        <p class="idle">Les fenêtres allumées sont les agents activés.</p>
+        <div class="run" hidden><p class="clock"><b id="clock">0.0</b> s <span id="speed"></span></p><div><p class="route" id="route"></p><p class="step" id="step"></p></div></div>
+        <div class="ans" id="ans" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+  <div class="cityw"><svg class="far" viewBox="0 0 1440 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 106H48V78H96V92H144V50H192V50H240V100H288V66H336V22H384V84H432V58H480V94H528V40H576V74H624V104H672V54H720V12H768V12H816V82H864V96H912V44H960V70H1008V88H1056V30H1104V62H1152V102H1200V76H1248V48H1296V90H1344V68H1392V98H1440V140H0z"/></svg><div class="wrap"><div class="city" id="city" role="img" aria-label="Silhouette de Founder OS : chaque immeuble est une section, chaque fenêtre un agent."><div class="b service" data-id="db" style="--cols:2"><div class="face"><i class="door"></i></div><span class="name">Base</span></div><div class="b service" data-id="desk" style="--cols:2"><div class="face"><i class="door"></i></div><span class="name">Guichet</span></div><div class="b" data-id="patron" style="--cols:2"><div class="face"><i class="on"></i></div><span class="name">Patron</span></div><div class="b" data-id="business" style="--cols:3"><div class="face"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div><span class="name">Business</span></div><div class="b" data-id="school" style="--cols:2"><div class="face"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div><span class="name">École</span></div><div class="b" data-id="studio" style="--cols:2"><div class="face"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><span class="name">Studio</span></div><div class="b" data-id="documents" style="--cols:1"><div class="face"><i class="on"></i><i class="on"></i><i class="on"></i></div><span class="name">Documents</span></div><div class="b" data-id="arsenal" style="--cols:3"><div class="face"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="name">Arsenal</span></div><div class="b" data-id="tooling" style="--cols:2"><div class="face"><i></i><i></i><i></i><i></i></div><span class="name">Outils</span></div><div class="b" data-id="knowledge" style="--cols:1"><div class="face"><i></i><i></i></div><span class="name">Savoir</span></div><div class="b" data-id="projects" style="--cols:1"><div class="face"><i></i><i></i></div><span class="name">Projets</span></div><div class="b" data-id="operations" style="--cols:1"><div class="face"><i></i><i></i></div><span class="name">Gestion</span></div><div class="b" data-id="doctor" style="--cols:1"><div class="face"><i class="on"></i></div><span class="name">Médecin</span></div></div></div></div>
+</section>
+<p class="note wrap">Un rejeu avec des réponses d’exemple, pas un appel en direct. 21 s est une médiane mesurée en octobre 2026. Les deux temps plus courts sont ceux visés à la conception de ces circuits.</p>
+<section class="wrap featured" id="work">
+  <div class="lead"><h2>Trois systèmes, une idée</h2><p>La machine fait le travail, prouve qu’elle l’a fait, et s’arrête là où une personne doit décider.</p></div>
+  <article class="feat founder-os"><div class="txt"><p class="what">Founder OS</p><h3>Le frein était un verrou, pas le modèle</h3><p>J’ai mesuré 76 échanges réels avant de changer quoi que ce soit. Le modèle répondait dans un temps correct. Les demandes attendaient derrière un verrou partagé par tous les agents. J’ai donc séparé les verrous, puis créé trois circuits pour que les questions simples n’arrivent jamais au plus cher.</p><p><a class="more" href="work/founder-os.html">Lire l’étude de cas<span class="vh">: Founder OS</span></a></p></div><figure class="fig bars"><figcaption>Temps de réponse avant correction, 76 échanges</figcaption><div class="bar"><span>La moitié des réponses</span><b style="--v:21"><em>21 s</em></b></div><div class="bar"><span>Trois quarts</span><b style="--v:55"><em>55 s</em></b></div><div class="bar"><span>Neuf sur dix</span><b style="--v:103"><em>103 s</em></b></div><p class="target">Cible pour neuf sur dix : 45 s</p></figure></article>
+  <article class="feat talos"><div class="txt"><p class="what">Talos</p><h3>Demander à voix haute, entendre la réponse</h3><p>Talos est la voix du même système. Je parle à Siri, la question passe par un réseau privé jusqu’à mon ordinateur, et la réponse revient parlée. S’il faut plus de 25 secondes, Talos le dit et termine sur Telegram.</p><p><a class="more" href="work/talos.html">Lire l’étude de cas<span class="vh">: Talos</span></a></p></div><figure class="fig talk"><p class="me">Dis Siri, appel Talos.</p><p class="it">Je t’écoute.</p><p class="me">Qu’est-ce que je rends demain ?</p><p class="it">Rien demain. Le cas de marketing est pour jeudi.</p><figcaption>Échange d’exemple. Objectif fixé avant la première ligne de code : une question simple, une réponse parlée en moins de 10 secondes.</figcaption></figure></article>
+  <article class="feat nightshift"><div class="txt"><p class="what">Nightshift</p><h3>22 nuits sur 37</h3><p>Nightshift transforme ce que je regarde et lis en notes évaluées, puis un agent les relie pendant la nuit. Ses journaux ne signalaient aucun problème, alors je les ai comparés au calendrier. Quinze nuits n’avaient rien produit. J’ai publié le compte, les causes et les corrections.</p><p><a class="more" href="work/nightshift.html">Lire l’étude de cas<span class="vh">: Nightshift</span></a></p></div><figure class="fig nights"><div class="grid" aria-hidden="true"><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n1"></i><i class="n1"></i><i class="n1"></i><i class="n1"></i><i class="n1"></i><i class="n2"></i><i class="n2"></i><i class="n2"></i><i class="n2"></i><i class="n2"></i><i class="n2"></i><i class="n2"></i><i class="n2"></i><i class="n2"></i><i class="n2"></i></div><ul><li><i class="n0"></i><b>22</b> Rapport livré</li><li><i class="n1"></i><b>5</b> Lancée, rien livré</li><li><i class="n2"></i><b>10</b> Jamais lancée</li></ul><figcaption>Du 21 août au 26 septembre 2026, regroupées par résultat</figcaption></figure></article>
+</section>
+<section class="wrap products">
+  <div class="lead"><h2>Produits</h2><p>De la première page de stratégie à l’application en ligne.</p></div>
+  <div class="shelf"><a class="product cortex" href="work/cortex.html"><div class="frame"><img src="../assets/img/cortex.webp" width="1600" height="1000" alt="Cortex affichant une fiche de droit constitutionnel" loading="lazy"></div><h3>Cortex</h3><p>Un polycopié devient une fiche, un quiz et un tuteur qui ne connaît que ce cours.</p></a><a class="product nous-deux" href="work/nous-deux.html"><div class="frame"><img src="../assets/img/awy.webp" width="780" height="1560" alt="Accueil d’Awy avec deux horloges et un compte à rebours" loading="lazy"></div><h3>Awy</h3><p>Un espace privé pour les couples à distance, avec les règles de confidentialité dans la base elle-même.</p></a><a class="product diavie" href="work/diavie.html"><div class="frame"><img src="../assets/img/diavie.webp" width="1600" height="1000" alt="Accueil de Diavie avec un journal alimentaire sur téléphone" loading="lazy"></div><h3>Diavie</h3><p>Le quotidien avec le diabète, en français. La réglementation a été lue avant d’écrire le code.</p></a></div>
+  <h3 class="alsoh">Aussi construits</h3>
+  <ul class="also"><li><a href="work/hao.html">HAO</a><span>Des agents qui remontent à leur manager quand leur confiance passe sous un seuil. Modèles hébergés ou locaux.</span></li><li><a href="../ville/">La ville</a><span>Founder OS en plan que l’on fait tourner, en anglais. Une fenêtre ne s’allume que si l’agent a travaillé ce jour-là.</span></li><li><a href="https://martinbouvet2000-tech.github.io/podium/">Podium</a><span>L’index des fashion weeks de l’année, défilé par défilé.</span></li><li><a href="https://martinbouvet2000-tech.github.io/aurelia-masque/">Aurélia</a><span>Vitrine et thème Shopify pour un concept de marque de masques LED.</span></li><li><a href="https://martinbouvet2000-tech.github.io/code-examen/">Code Examen</a><span>Une application de révision pour le code de la route.</span></li><li><a href="https://github.com/martinbouvet2000-tech/business-idea-radar">Business Idea Radar</a><span>Repère sur Reddit les problèmes récurrents et classe les idées qui en sortent.</span></li></ul>
+</section>
+<section class="where"><div class="wrap">
+  <div class="lead"><h2>Ce qui tourne où</h2><p>Je préfère le dire clairement plutôt que de laisser le mot « IA » parler à ma place.</p></div>
+  <div class="split"><div><h3>Sur mon ordinateur</h3><ul><li>Le planificateur, les boîtes aux lettres et la base de données</li><li>L’aiguillage : décider quelle question a besoin d’un modèle</li><li>La transcription de la parole, avec Whisper</li><li>La recherche dans les notes</li></ul></div><div><h3>Dans le cloud</h3><ul><li>Le raisonnement des agents, avec Claude en trois tailles : petit pour trier, moyen pour diriger, grand pour fabriquer et relire</li></ul></div><div class="nextq"><h3>Ce que je veux tester ensuite</h3><p>Lequel de ces niveaux un modèle local pourrait prendre, en commençant par le guichet : des questions courtes, sans outils, avec un repli clair en cas de doute. Sur un projet précédent, passer de modèles gratuits limités en débit à un modèle local a ramené une exécution de plus de 20 minutes à environ une.</p></div></div>
+</div></section>
+<section class="wrap about" id="about">
+  <h2>Profil</h2>
+  <div><p>J’étudie le business à emlyon, en première année du Global BBA à Lyon. J’ai commencé à construire en février 2026.</p><p>Je conçois l’architecture, j’écris les spécifications et je construis avec Claude Code. Je décide de ce qu’on fabrique, de la façon dont ça peut casser et de comment on le saura, puis je lis ce que disent les chiffres.</p><p>Je cherche un stage de deux mois en juin et juillet 2027, côté business de l’IA ou de la cybersécurité.</p></div>
+  <dl><div><dt>Maintenant</dt><dd>Global BBA, emlyon business school, depuis septembre 2026</dd></div><div><dt>Avant</dt><dd>EF Education First, Oxford, 2025 à 2026 : économie et affaires internationales en anglais, premier de la classe</dd></div><div><dt>Langues</dt><dd>Français, langue maternelle. Anglais, C1</dd></div><div><dt>Certificats</dt><dd>Google AI Professional, Google Cloud Introduction to Generative AI, Le Wagon IA générative</dd></div><div><dt>Équipe</dt><dd>Capitaine de rugby pendant trois saisons, 2021 à 2024</dd></div></dl>
+</section>
+<script type="application/json" id="data">{"speed":"montré 4 fois plus vite","questions":[{"q":"Qu’est-ce que je dois rendre cette semaine ?","route":"Directement dans la base","target":["db"],"seconds":0.8,"rate":1,"time":"moins de 1 s","cost":"aucun modèle, 0 €","steps":["La question est reconnue","Lecture du calendrier de l’école"],"a":"Deux choses : le cas de marketing jeudi et le contrôle de statistiques vendredi."},{"q":"C’est quoi un BFR ?","route":"Au guichet, un seul appel court","target":["desk"],"seconds":6,"rate":1,"time":"environ 6 s","cost":"environ 0,03 $","steps":["Culture générale, aucune donnée privée utile","Un appel à un modèle moyen, sans outils","En cas de doute, il passe la main au patron"],"a":"L’argent qu’une entreprise immobilise entre le paiement de ses fournisseurs et celui de ses clients."},{"q":"Prépare les diapos de mon oral","route":"Le patron, puis une section","target":["patron","documents"],"seconds":21,"rate":4,"time":"21 s","cost":"dans un budget par jour","steps":["Le patron lit la demande et son contexte","Il choisit la section responsable","Documents ouvre un cahier : barème, contraintes, plan"],"a":"C’est chez Documents. Tu recevras le cahier à valider avant toute fabrication."}],"lang":"fr"}</script>
+<script src="../assets/site.js?v=1df90422" defer></script>
+</main>
+<footer id="contact"><div class="wrap">
+  <h2>Si l’un de ces projets vous intrigue, parlons-en.</h2>
+  <p class="links"><a class="btn" href="https://www.linkedin.com/in/martin-bouvet-2465973aa">Martin Bouvet sur LinkedIn</a><a class="btn quiet" href="https://github.com/martinbouvet2000-tech">Le code sur GitHub</a></p>
+  <p class="small">Ni traceur ni cookie. Mis à jour en décembre 2026.</p>
+</div></footer>
+</body>
+</html>
