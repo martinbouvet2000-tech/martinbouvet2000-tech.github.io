@@ -3,9 +3,28 @@
 // Without JavaScript or WebGL the page shows a still image and stays complete.
 (() => {
   const $ = (id) => document.getElementById(id);
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const wait = (ms) => new Promise((done) => setTimeout(done, ms));
   const root = document.documentElement;
+  const calm = root.classList.contains('calm'); // the choice made here, else the system setting (see the script in <head>)
+
+  // Many computers have their animations switched off to run faster. The page then moves nothing by itself, and offers to.
+  document.querySelectorAll('.anim').forEach((b) => {
+    if (calm) b.textContent = b.dataset.on;
+    b.hidden = !calm && b.classList.contains('go');
+    b.addEventListener('click', () => {
+      const next = calm ? 'on' : 'off';
+      try {
+        localStorage.setItem('motion', next);
+        if (!b.classList.contains('go')) sessionStorage.setItem('back', '1');
+        location.reload();
+      } catch { location.search = `?motion=${next}`; }
+    });
+  });
+
+  try {
+    if (sessionStorage.getItem('back')) document.querySelector('.small .anim').focus({ preventScroll: true }); // the keyboard stays where it was
+    sessionStorage.removeItem('back');
+  } catch { /* no storage */ }
 
   // Films: play once when they come into view, again on hover. Nothing loads before that.
   const films = [...document.querySelectorAll('.film video')];
@@ -31,11 +50,16 @@
   /* The shot: the page scroll moves one camera from the city to the chip */
   const trip = $('trip');
   let gone = 0;
-  if (trip && !calm) {
+  if (trip) {
     const width = matchMedia('(max-width: 860px)');
     const narrow = width.matches;
     width.addEventListener('change', () => setTimeout(() => { if (width.matches !== narrow && !matchMedia('print').matches) location.reload(); }, 400)); // phone and desktop use different films and views
     const screen = trip.querySelector('.screen');
+    const aimAt = (el, n) => {
+      const k = Math.min((n - 1) / 60, 1);
+      const e = k * k * (3 - 2 * k);
+      el.style.objectPosition = `${80 - 30 * e}% ${100 - 50 * e}%`;
+    };
     const beats = [...trip.querySelectorAll('.beat')];
     const far = $('far');
     const FRAMES = 300;
@@ -44,8 +68,20 @@
     const DIST = JSON.parse($('data').textContent).far;
     let reel = null;
     // Until the film is ready, or if it never is, the stills carry the story.
-    const plate = Object.assign(document.createElement('img'), { alt: '' });
-    screen.append(plate);
+    const plates = JSON.parse(screen.dataset.steps).map(([n, wide, tall]) => {
+      const img = Object.assign(document.createElement('img'), { alt: '' });
+      if (!narrow) aimAt(img, n);
+      screen.append(img);
+      return { n, img, src: narrow ? tall : wide };
+    });
+    const plate = () => {
+      const i = plates.reduce((best, p, k) => (Math.abs(p.n - want) < Math.abs(plates[best].n - want) ? k : best), 0);
+      plates.forEach((p, k) => {
+        if ((k === i || calm) && !p.img.src) p.img.src = p.src;
+        p.img.classList.toggle('on', k <= i); // each one fades in over the one before
+      });
+      if (calm) at = plates[i].n;
+    };
     const hero = document.querySelector('.hero');
     const pin = () => { if (!narrow) hero.style.top = `${Math.min(0, innerHeight - hero.offsetHeight)}px`; }; // taller than the screen: let it scroll to its end first
     let want = START;
@@ -74,7 +110,8 @@
     const slow = navigator.connection?.saveData;
     const begin = () => (narrow ? load(m) : load(s).then(() => (slow ? 0 : load(d)))).catch(() => {});
     root.classList.add('shot');
-    if (document.readyState === 'complete') begin(); else addEventListener('load', begin);
+    if (calm) trip.classList.add('ready');
+    else if (document.readyState === 'complete') begin(); else addEventListener('load', begin);
     const read = () => {
       const r = trip.getBoundingClientRect();
       const y = -r.top;
@@ -89,25 +126,22 @@
       beats.forEach((b) => b.classList.toggle('in', want >= b.dataset.in && want <= b.dataset.out));
       trip.classList.toggle('moving', want > START + 3);
       if (!reel && (narrow || y > 0)) {
-        const src = (beats.filter((b) => want >= b.dataset.in).pop() || beats[0]).querySelector('.still').src;
-        if (plate.src !== src) plate.src = src;
+        plate();
       }
     };
     (function roll() {
       requestAnimationFrame(roll);
-      at += (want - at) * 0.16;
+      if (!calm) at += (want - at) * 0.16;
       if (Math.abs(want - at) < 0.05) at = want;
+      const cm = DIST[Math.min(Math.round(at), FRAMES) - 1];
+      far.textContent = cm >= 100 ? `${say.format(cm / 100)} m` : `${say.format(cm)} cm`;
+      far.parentElement.classList.toggle('near', cm < 200);
       if (!reel || reel.seeking) return;
       const time = (Math.round(at) - 0.5) / 24;
       if (Math.abs(reel.currentTime - time) > 0.02) reel.currentTime = time;
       if (!narrow) { // start on the crop of the hero, then centre the frame on the way in
-        const k = Math.min((at - START) / 60, 1);
-        const e = k * k * (3 - 2 * k);
-        reel.style.objectPosition = `${80 - 30 * e}% ${100 - 50 * e}%`;
+        aimAt(reel, at);
       }
-      const cm = DIST[Math.min(Math.round(at), FRAMES) - 1];
-      far.textContent = cm >= 100 ? `${say.format(cm / 100)} m` : `${say.format(cm)} cm`;
-      far.parentElement.classList.toggle('near', cm < 200);
     })();
     addEventListener('scroll', read, { passive: true });
     addEventListener('resize', () => { pin(); read(); });
