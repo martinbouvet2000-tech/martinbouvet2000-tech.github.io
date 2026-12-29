@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Talos, Martin Bouvet</title>
-<meta name="description" content="Founder OS by voice: ask Siri, hear the answer a few seconds later.">
+<meta name="description" content="My local AI: open models running on my own computer, with an NVIDIA card.">
 <link rel="canonical" href="https://martinbouvet2000-tech.github.io/work/talos.html">
 <link rel="alternate" hreflang="en" href="https://martinbouvet2000-tech.github.io/work/talos.html">
 <link rel="alternate" hreflang="fr" href="https://martinbouvet2000-tech.github.io/fr/work/talos.html">
 <link rel="alternate" hreflang="x-default" href="https://martinbouvet2000-tech.github.io/work/talos.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Talos, Martin Bouvet">
-<meta property="og:description" content="Founder OS by voice: ask Siri, hear the answer a few seconds later.">
+<meta property="og:description" content="My local AI: open models running on my own computer, with an NVIDIA card.">
 <meta property="og:url" content="https://martinbouvet2000-tech.github.io/work/talos.html">
 <meta property="og:image" content="https://martinbouvet2000-tech.github.io/assets/og-en.jpg">
 <meta property="og:image:width" content="1200">
@@ -34,14 +34,15 @@
   </nav>
 </div></header>
 <main id="main">
-<header class="chead"><div class="wrap"><h1>Talos</h1><p class="line">Founder OS by voice: ask Siri, hear the answer a few seconds later.</p></div><div class="wrap opening"><div class="film talos"><video width="1280" height="800" muted playsinline preload="none" poster="../assets/film/talos.webp?v=360420d3" data-first="../assets/film/talos-0.webp?v=804465d7" aria-label="A phone on a desk at night, listening and then answering, with the city in the window."><source src="../assets/film/talos.mp4?v=55163ca5" type="video/mp4"></video></div></div></header>
+<header class="chead"><div class="wrap"><h1>Talos</h1><p class="line">My local AI: open models running on my own computer, with an NVIDIA card.</p></div><div class="wrap opening"><div class="film talos"><video width="1280" height="800" muted playsinline preload="none" poster="../assets/film/talos.webp?v=360420d3" data-first="../assets/film/talos-0.webp?v=804465d7" aria-label="A phone on a desk at night, listening and then answering, with the city in the window."><source src="../assets/film/talos.mp4?v=55163ca5" type="video/mp4"></video></div></div></header>
 <div class="wrap cbody">
-  <dl class="facts" aria-label="Facts"><div><dt>Role</dt><dd>Design and build</dd></div><div><dt>Status</dt><dd>Built, private code</dd></div><div><dt>Runs on</dt><dd>An iPhone shortcut and my own computer</dd></div><div><dt>Built with</dt><dd>iOS Shortcuts, Tailscale, Node.js</dd></div></dl>
-  <div class="visual"><figure class="fig talk"><p class="me">Hey Siri, call Talos.</p><p class="it">Listening.</p><p class="me">What is due tomorrow?</p><p class="it">Nothing tomorrow. The marketing case is due Thursday.</p><figcaption>Example exchange. The aim set before the first line of code: a simple question answered aloud in under 10 seconds.</figcaption></figure></div>
-  <section><h2>The problem</h2><div><p>A system that lives in a chat window is only useful with a keyboard and a free hand. I wanted to reach mine by speaking, from a phone in a pocket.</p></div></section>
-  <section><h2>How it works</h2><div><p>A shortcut called Talos takes dictation and sends the text over a private network to a small server on my computer. The server accepts nothing from the public internet.</p><p>From there, the question takes the same three routes as a typed one. The answer is rewritten to be heard, not read, and Siri speaks it.</p></div></section>
+  <dl class="facts" aria-label="Facts"><div><dt>Role</dt><dd>Design and build</dd></div><div><dt>Status</dt><dd>Built, private code</dd></div><div><dt>Runs on</dt><dd>My own computer, with an NVIDIA card</dd></div><div><dt>Built with</dt><dd>Open models (Qwen, DeepSeek), iOS Shortcuts, Tailscale, Node.js</dd></div></dl>
+  <div class="visual"><figure class="fig talk"><p class="me">Hey Siri, call Talos.</p><p class="it">Listening.</p><p class="me">What is due tomorrow?</p><p class="it">Nothing tomorrow. The marketing case is due Thursday.</p><figcaption>Example exchange, by voice. The aim set before the first line of code: a simple question answered aloud in under 10 seconds.</figcaption></figure></div>
+  <section><h2>The problem</h2><div><p>A cloud AI stops when the connection does, and every question leaves the machine. I wanted mine at home, on my own hardware, for my personal and professional projects.</p></div></section>
+  <section><h2>The models</h2><div><p>Talos runs open models such as Qwen and DeepSeek on my computer. For questions that need more thinking, a heavier reasoning model relies on an NVIDIA card.</p></div></section>
+  <section><h2>Calling it by voice</h2><div><p>An iPhone shortcut called Talos takes dictation and sends the text over a private network to a small server on my computer. The server accepts nothing from the public internet.</p><p>When it is about my work, the question goes to the Founder OS agents, like a typed one. The answer is rewritten to be heard, not read, and Siri speaks it.</p></div></section>
   <section><h2>Decisions that mattered</h2><div><ul class="dec"><li><b>A limit before the code.</b> A simple question must be answered aloud in under 10 seconds. That goal chose the architecture.</li><li><b>Never leave silence.</b> After 25 seconds Talos says it will answer on Telegram, and does.</li><li><b>A voice door is still a door.</b> A secret code is checked, and five wrong attempts lock it for 15 minutes.</li><li><b>Short memory.</b> The last three exchanges stay in memory for ten minutes, never on disk.</li></ul></div></section>
-  <section><h2>Honest limits</h2><div><p>Talos needs my computer to be on and connected. It is a voice for the agents, not a model running on the phone, so it does not work offline today. That is the direction I want to explore.</p></div></section>
+  <section><h2>Honest limits</h2><div><p>The models run on my computer, not on the phone: calling it from elsewhere needs the computer to be on and connected. And when a question goes to the Founder OS agents, the reasoning happens in the cloud, with Claude.</p></div></section>
   <dl class="numbers"><div><dt>25 s</dt><dd>before it hands over to Telegram</dd></div><div><dt>3</dt><dd>exchanges remembered, then forgotten</dd></div><div><dt>0</dt><dd>ports open to the internet</dd></div></dl>
   <nav class="pn"><a href="../#work">All projects</a><a class="nx" href="nightshift.html"><span>Next project</span><u>Nightshift</u></a></nav>
 </div>
