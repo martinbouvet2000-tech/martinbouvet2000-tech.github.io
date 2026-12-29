@@ -22,7 +22,11 @@ const counts = { total, active };
 const hashed = (f) => `${f}?v=${version(f)}`;
 // Rendered scenes. Label positions come from the 3D camera, see src/3d.
 const views = JSON.parse(readFileSync(join(ROOT, 'src/content/scene.json'), 'utf8'));
-const FILMS = { 'founder-os': [1280, 800], talos: [1280, 800], nightshift: [1440, 900], cortex: [1200, 800], 'nous-deux': [800, 1040], diavie: [1200, 800] };
+const FILMS = { 'founder-os': [1280, 800], voice: [1280, 800], talos: [1600, 900], nightshift: [1440, 900], cortex: [1200, 800], 'nous-deux': [800, 1040], diavie: [1200, 800] };
+// Frames of the shot between which each caption is on screen.
+const BEATS = [[66, 98], [112, 146], [156, 194], [236, 300]];
+// Distance from the camera to the chip, in centimetres, for each frame of the shot.
+const distances = JSON.parse(readFileSync(join(ROOT, 'src/content/shot.json'), 'utf8'));
 const other = { en: fr, fr: en };
 
 function page(t, { path, title, description, body, cls = '' }) {
@@ -69,10 +73,11 @@ function page(t, { path, title, description, body, cls = '' }) {
 <main id="main">
 ${body(up)}
 </main>
-<footer id="contact"><div class="wrap">
+<footer id="contact"><img class="night" src="${up}${hashed('assets/scene/night.webp')}" width="1920" height="1080" alt="" loading="lazy"><div class="wrap">
   <h2>${esc(t.contact.title)}</h2>
+  <p class="seek">${esc(t.contact.ask)}</p>
   <p class="links"><a class="btn" href="${LINKEDIN}">${esc(t.contact.linkedin)}</a><a class="btn quiet" href="${GITHUB}">${esc(t.contact.github)}</a></p>
-  <p class="small">${esc(t.contact.foot)} ${esc(t.ui.updated)}.</p>
+  <p class="small">${esc(t.contact.foot)} ${esc(t.ui.updated)}.${path === 'index.html' ? ` ${esc(t.hero.note)}` : ''}</p>
 </div></footer>
 </body>
 </html>
@@ -86,22 +91,40 @@ function film(id, t, up, extra = '') {
 }
 const talk = (f) => `<div class="bubbles">${f.talk.map(([w, x]) => `<p class="${w}">${esc(x)}</p>`).join('')}</div>`;
 
+// Three buildings at the scale of three models. The middle one stays dark until the visitor switches the rented card on.
+function scale(f, up, name = '') {
+  const pic = (k, cls, alt) => `<picture class="${cls}"><source media="(max-width:860px)" srcset="${up}${hashed(`assets/scene/scale-m-${k}.webp`)}" width="1200" height="1200"><img src="${up}${hashed(`assets/scene/scale-d-${k}.webp`)}" width="1920" height="1080" loading="lazy" alt="${esc(alt)}"></picture>`;
+  return `<div class="scale"><div class="over">${name ? `<p class="what">${esc(name)}</p><h3>${esc(f.title)}</h3>` : ''}<p class="key">${esc(f.key)}</p></div><div class="pics">${pic('off', 'unlit', f.alt)}${pic('on', 'lit', '')}</div><ol class="towers">${f.towers.map(([a, b], i) => `<li><b>${esc(a)}</b><span>${esc(b)}</span>${i === 1 ? `<button type="button" class="switch" aria-pressed="false" data-on="${esc(f.on)}" data-off="${esc(f.off)}" hidden>${esc(f.on)}</button>` : ''}</li>`).join('')}</ol></div>`;
+}
+
 const figs = {
+  talos: (f, up) => scale(f, up),
   'founder-os': (f) => `<figure class="fig bars"><figcaption>${esc(f.chart)}</figcaption>${f.rows.map(([l, v]) => `<div class="bar"><span>${esc(l)}</span><b style="--v:${v}"><em>${v} s</em></b></div>`).join('')}<p class="target">${esc(f.target)}</p></figure>`,
-  talos: (f) => `<figure class="fig talk">${f.talk.map(([w, x]) => `<p class="${w}">${esc(x)}</p>`).join('')}<figcaption>${esc(f.caption)}</figcaption></figure>`,
   nightshift: (f) => `<figure class="fig nights"><div class="grid" aria-hidden="true">${f.legend.map(([, n], k) => `<i class="n${k}"></i>`.repeat(n)).join('')}</div><ul>${f.legend.map(([l, n], k) => `<li><i class="n${k}"></i><b>${n}</b> ${esc(l)}</li>`).join('')}</ul><figcaption>${esc(f.caption)}</figcaption></figure>`,
 };
 
 // On the home page each system is a film, with its numbers in plain text next to it.
 const under = {
   'founder-os': (f) => `<dl class="trio"><dt>${esc(f.chart)}</dt>${f.rows.map(([l, v]) => `<dd><b>${v} s</b> ${esc(l)}</dd>`).join('')}</dl>`,
-  talos: (f) => `<p class="cap">${esc(f.caption)}</p>`,
+  talos: () => '',
+  voice: (f) => `<p class="cap">${esc(f.caption)}</p>`,
   nightshift: (f) => `<dl class="trio"><dt>${esc(f.caption)}</dt>${f.legend.map(([l, n]) => `<dd><b>${n}</b> ${esc(l)}</dd>`).join('')}</dl>`,
 };
 
 function shot(p, up, lazy = true) {
   const [file, w, h, alt] = p.image;
   return `<img src="${up}assets/img/${file}" width="${w}" height="${h}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ''}>`;
+}
+
+// The shot: scrolling drives one camera move, from the city to the chip. Without motion it reads as four stills.
+const words = (x) => esc(x).split(' ').map((w, i) => `<span class="w"><span style="--i:${i}">${w}</span></span>`).join(' ');
+function trip(t, up) {
+  const f = (n) => `${up}${hashed(`assets/film/${n}`)}`;
+  return `<section class="trip" id="trip" aria-label="${esc(t.trip.label)}"><div class="reel">
+  <div class="screen" data-d="${f('shot.mp4')}" data-s="${f('shot-s.mp4')}" data-m="${f('shot-m.mp4')}"></div>
+  <p class="far" aria-hidden="true"><span>${esc(t.trip.far)}</span><b id="far"></b></p>
+  ${t.trip.beats.map((b, i) => `<div class="beat" data-in="${BEATS[i][0]}" data-out="${BEATS[i][1]}"><img class="still" src="${f(`shot-${i}.webp`)}" width="1600" height="900" loading="lazy" alt="${esc(b.alt)}"><div class="cue"><h2>${words(b.title)}</h2><p>${esc(b.text(counts))}</p></div></div>`).join('\n  ')}
+</div></section>`;
 }
 
 function home(t) {
@@ -111,13 +134,14 @@ function home(t) {
     const link = (href) => (href.startsWith('http') ? href : href.startsWith('work/') ? href : up + href);
     const product = (id) => `<a class="product ${id}" href="work/${id}.html">${film(id, t, up)}<h3>${esc(p[id].name)}</h3><p>${esc(p[id].line)}</p></a>`;
     const scene = (k) => `${up}${hashed(`assets/scene/${k}.webp`)}`;
-    return `<section class="hero" id="stage">
+    return `<div class="journey"><section class="hero" id="stage">
   <div class="view" id="view"><picture><source media="(max-width:860px)" srcset="${scene('m')}" width="${views.m.w}" height="${views.m.h}"><img src="${scene('d')}" width="${views.d.w}" height="${views.d.h}" alt="${esc(h.city)}" fetchpriority="high"></picture>
   <canvas id="scene" aria-hidden="true"></canvas></div>
   <div class="wrap">
-    <div class="say"><h1>${esc(h.title).replace(/\S+-\S+/g, '<span class="nb">$&</span>')}</h1>
+    <h1 class="name"><span>Martin</span> <span>Bouvet</span></h1>
+    <div class="say"><p class="lede">${esc(h.title).replace(/\S+-\S+/g, '<span class="nb">$&</span>')}</p>
     <p class="intro">${esc(h.intro(counts))}</p></div>
-    <div class="ask" role="group" aria-label="${esc(h.pick)}">${h.questions.map((q, i) => `<button type="button" data-q="${i}" aria-pressed="false">${esc(q.q)}</button>`).join('')}</div>
+    <div class="ask" role="group" aria-label="${esc(h.pick)}">${h.questions.map((q, i) => `<button type="button" data-q="${i}" aria-pressed="false">${esc(q.q)}</button>`).join('')}<p class="tiny">${esc(h.note.split(/(?<=\.) /)[0])}</p></div>
     <div class="out">
       <p class="idle">${esc(h.idle)}</p>
       <div class="run" hidden><p class="clock"><b id="clock">0.0</b> s <span id="speed"></span></p><div><p class="route" id="route"></p><p class="step" id="step"></p></div></div>
@@ -126,11 +150,11 @@ function home(t) {
   </div>
   <button type="button" class="pause" id="pause" hidden>${esc(h.pause)}</button>
 </section>
+${trip(t, up)}</div>
 <div class="dusk">
-<p class="note wrap">${esc(h.note)}</p>
 <section class="wrap featured" id="work">
   <div class="lead"><h2>${esc(t.featured.title)}</h2><p>${esc(t.featured.intro)}</p></div>
-  ${['founder-os', 'talos', 'nightshift'].map((id) => `<article class="feat ${id}">${film(id, t, up, id === 'talos' ? talk(t.featured.talos) : '')}<div class="txt"><p class="what">${esc(p[id].name)}</p><h3>${esc(t.featured[id].title)}</h3><p>${esc(t.featured[id].text)}</p><p><a class="more" href="work/${id}.html">${esc(t.ui.read)}<span class="vh">: ${esc(p[id].name)}</span></a></p>${under[id](t.featured[id])}</div></article>`).join('\n  ')}
+  ${[['founder-os'], ['voice', 'founder-os'], ['talos'], ['nightshift']].map(([id, to = id]) => `<article class="feat ${id}">${id === 'talos' ? scale(t.featured.talos, up, p.talos.name) : film(id, t, up, id === 'voice' ? talk(t.featured.voice) : '')}<div class="txt">${id === 'talos' ? '' : `<div><p class="what">${esc(p[to].name)}</p><h3>${esc(t.featured[id].title)}</h3></div>`}<div><p>${esc(t.featured[id].text)}</p>${under[id](t.featured[id])}<p><a class="more" href="work/${to}.html">${esc(t.ui.read)}<span class="vh">: ${esc(p[to].name)}</span></a></p></div></div></article>`).join('\n  ')}
 </section>
 <section class="wrap products">
   <div class="lead"><h2>${esc(t.products.title)}</h2><p>${esc(t.products.intro)}</p></div>
@@ -148,7 +172,7 @@ function home(t) {
   <div>${t.about.text.map((x) => `<p>${esc(x)}</p>`).join('')}</div>
   <dl>${t.about.facts.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
 </section>
-<script type="application/json" id="data">${JSON.stringify({ speed: h.speed, questions: h.questions, lang: t.lang, pause: h.pause, play: h.play, names: { db: h.db, desk: h.desk, ...Object.fromEntries(sections.map((x) => [x.id, x[t.lang]])) }, views: Object.fromEntries(Object.entries(views).map(([k, v]) => [k, { ...v, files: Object.fromEntries(['day', 'dusk', 'tint', 'l0', 'l1', 'l2', 'geo'].map((n) => [n, `${up}${hashed(`assets/scene/${k}-${n}.jpg`)}`])) }])) }).replaceAll('<', '\\u003c')}</script>
+<script type="application/json" id="data">${JSON.stringify({ far: distances, speed: h.speed, questions: h.questions, lang: t.lang, pause: h.pause, play: h.play, names: { db: h.db, desk: h.desk, ...Object.fromEntries(sections.map((x) => [x.id, x[t.lang]])) }, views: Object.fromEntries(Object.entries(views).map(([k, v]) => [k, { ...v, files: Object.fromEntries([...['day', 'dusk', 'tint', 'l0', 'l1', 'l2', 'geo'].map((n) => [n, `${up}${hashed(`assets/scene/${k}-${n}.jpg`)}`]), ['name', `${up}${hashed(`assets/scene/${k}-name.webp`)}`]]) }])) }).replaceAll('<', '\\u003c')}</script>
 <script src="${up}assets/site.js?v=${version('assets/site.js')}" defer></script>`;
   } });
 }
@@ -160,14 +184,14 @@ function work(t, id) {
   return page(t, { path: `work/${id}.html`, title: `${p.name}, Martin Bouvet`, description: p.line, cls: 'case', body: (up) => {
     const visual = p.image
       ? `<figure class="visual${p.portrait ? ' portrait' : ''}">${shot(p, up, false)}<figcaption>${esc(p.imageNote)}</figcaption></figure>`
-      : figs[id] ? `<div class="visual">${figs[id](t.featured[id])}</div>` : '';
+      : figs[id] ? `<div class="visual ${id}">${figs[id](t.featured[id], up)}</div>` : '';
     const opening = FILMS[id] ? `<div class="wrap opening">${film(id, t, up)}</div>` : '';
     return `<header class="chead"><div class="wrap"><h1>${esc(p.name)}</h1><p class="line">${esc(p.line)}</p>${p.links ? `<p class="links">${p.links.map(([a, b], i) => `<a class="btn${i ? ' quiet' : ''}" href="${b}">${esc(a)}</a>`).join('')}</p>` : ''}</div>${opening}</header>
 <div class="wrap cbody">
   <dl class="facts" aria-label="${esc(t.ui.facts)}">${p.facts(counts).map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
   ${visual}
   ${p.sections.map(block).join('\n  ')}
-  <dl class="numbers">${p.numbers.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
+  ${p.numbers.length ? `<dl class="numbers">${p.numbers.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>` : ''}
   <nav class="pn"><a href="../#work">${esc(t.ui.back)}</a><a class="nx" href="${nextId}.html"><span>${esc(t.ui.next)}</span><u>${esc(t.projects[nextId].name)}</u></a></nav>
 </div>${FILMS[id] ? `\n<script src="${up}assets/site.js?v=${version('assets/site.js')}" defer></script>` : ''}`;
   } });

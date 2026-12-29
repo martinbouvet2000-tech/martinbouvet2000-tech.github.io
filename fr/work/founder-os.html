@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#1d2f6f">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=f72aa24a">
+<link rel="stylesheet" href="../../assets/site.css?v=9ac809aa">
 </head>
 <body class="case">
 <a class="skip" href="#main">Aller au contenu</a>
@@ -37,19 +37,22 @@
 <header class="chead"><div class="wrap"><h1>Founder OS</h1><p class="line">Une entreprise d’agents IA avec une hiérarchie, des budgets, et rien qui part sans mon accord.</p></div><div class="wrap opening"><div class="film founder-os"><video width="1280" height="800" muted playsinline preload="none" poster="../../assets/film/founder-os.webp?v=c2639846" data-first="../../assets/film/founder-os-0.webp?v=4544c3ef" aria-label="Des billes d’acier attendent derrière une seule porte dans un bac en béton, puis trois portes s’ouvrent et elles s’écoulent."><source src="../../assets/film/founder-os.mp4?v=c6cbb143" type="video/mp4"></video></div></div></header>
 <div class="wrap cbody">
   <dl class="facts" aria-label="Repères"><div><dt>Rôle</dt><dd>Architecture, spécification, construction</dd></div><div><dt>État</dt><dd>Système personnel, code privé</dd></div><div><dt>Agents</dt><dd>44 conçus, 17 actifs</dd></div><div><dt>Technique</dt><dd>Node.js sans dépendance, SQLite, Claude</dd></div></dl>
-  <div class="visual"><figure class="fig bars"><figcaption>Temps de réponse avant correction, 76 échanges</figcaption><div class="bar"><span>La moitié des réponses</span><b style="--v:21"><em>21 s</em></b></div><div class="bar"><span>Trois quarts</span><b style="--v:55"><em>55 s</em></b></div><div class="bar"><span>Neuf sur dix</span><b style="--v:103"><em>103 s</em></b></div><p class="target">Cible pour neuf sur dix : 45 s</p></figure></div>
+  <div class="visual founder-os"><figure class="fig bars"><figcaption>Temps de réponse avant correction, 76 échanges</figcaption><div class="bar"><span>La moitié des réponses</span><b style="--v:21"><em>21 s</em></b></div><div class="bar"><span>Trois quarts</span><b style="--v:55"><em>55 s</em></b></div><div class="bar"><span>Neuf sur dix</span><b style="--v:103"><em>103 s</em></b></div><p class="target">Cible pour neuf sur dix : 45 s</p></figure></div>
   <section><h2>Le problème</h2><div><p>Un assistant unique, avec tous les outils et tous les documents, devient lent, cher et difficile à croire. On ne sait plus ce qu’il sait, ce qu’il a dépensé ni pourquoi il a agi.</p><p>Les entreprises ont réglé ça depuis longtemps : des postes étroits, des managers identifiés, des budgets, et une signature avant que quoi que ce soit ne sorte.</p></div></section>
   <section><h2>Comment ça marche</h2><div><p>Un patron reçoit mes messages et délègue à neuf responsables de section. Un agent n’écrit qu’à son chef ou à sa propre équipe, par des boîtes aux lettres rangées dans une base. Un médecin, à part, surveille les agents qui échouent plusieurs fois et me répond directement, parce que le patient peut être le patron.</p><p>Un planificateur réveille chaque agent quand il y a du travail. L’agent reprend sa propre session. Quand elle devient trop chère à reprendre, il écrit une note de passation et repart à neuf.</p></div></section>
   <section><h2>Les décisions qui comptent</h2><div><ul class="dec"><li><b>Trois tailles de modèle.</b> Les petits trient, les moyens dirigent, les grands fabriquent et relisent.</li><li><b>Le code décide d’abord.</b> Les droits, les budgets et l’aiguillage sont du code, jamais une phrase dans un prompt.</li><li><b>Celui qui fait n’est pas celui qui note.</b> L’agent qui évalue un document n’en fabrique jamais.</li><li><b>C’est moi qui signe.</b> E-mails et documents attendent mon accord sur Telegram.</li></ul></div></section>
   <section><h2>Le rendre plus rapide</h2><div><p>La moitié des réponses prenait plus de 21 secondes et une sur dix plus de 103. La mesure a montré que l’attente venait d’un verrou commun à tous les agents. Chaque agent a maintenant le sien, et une question prend l’un des trois circuits : la base sans modèle, un guichet avec un seul appel court, ou le patron.</p><p>Les cibles de conception sont moins de 1 seconde, environ 6 secondes, et 15 à 30 secondes. Je n’ai pas encore publié les mesures d’après : ce sont donc des cibles.</p></div></section>
+  <section><h2>L’appeler à la voix</h2><div><p>Un raccourci iPhone prend la dictée et envoie le texte, par un réseau privé, à un petit serveur sur mon ordinateur. Ce serveur n’accepte rien depuis l’internet public.</p><p>La question rejoint ensuite les agents, comme un message écrit. La réponse est réécrite pour être entendue, pas lue, et Siri la prononce.</p></div></section>
+  <section><h2>Les décisions derrière la voix</h2><div><ul class="dec"><li><b>Une limite avant le code.</b> Une question simple doit obtenir une réponse parlée en moins de 10 secondes. Cet objectif a choisi l’architecture.</li><li><b>Jamais de silence.</b> Au bout de 25 secondes, le raccourci annonce qu’il répondra sur Telegram, et le fait.</li><li><b>Une porte vocale reste une porte.</b> Un code secret est vérifié, et cinq erreurs la ferment pendant 15 minutes.</li><li><b>Une mémoire courte.</b> Les trois derniers échanges restent dix minutes en mémoire vive, jamais sur le disque.</li></ul></div></section>
   <section><h2>Les limites</h2><div><p>Il sert une seule personne, moi. Plus de la moitié des agents sont conçus mais éteints, parce qu’un agent doit mériter son coût avant de tourner. Le raisonnement se fait dans le cloud.</p></div></section>
   <dl class="numbers"><div><dt>46 900</dt><dd>lignes de JavaScript, tests compris</dd></div><div><dt>115</dt><dd>fichiers de tests</dd></div><div><dt>0</dt><dd>dépendance npm</dd></div></dl>
   <nav class="pn"><a href="../#work">Tous les projets</a><a class="nx" href="talos.html"><span>Projet suivant</span><u>Talos</u></a></nav>
 </div>
-<script src="../../assets/site.js?v=3b75821e" defer></script>
+<script src="../../assets/site.js?v=30a6d5a8" defer></script>
 </main>
-<footer id="contact"><div class="wrap">
-  <h2>Si l’un de ces projets vous intrigue, parlons-en.</h2>
+<footer id="contact"><img class="night" src="../../assets/scene/night.webp?v=00b4e0b8" width="1920" height="1080" alt="" loading="lazy"><div class="wrap">
+  <h2>Une question sur un projet ? Écrivez-moi.</h2>
+  <p class="seek">Je cherche un stage de deux mois en juin et juillet 2027, côté business de l’IA ou de la cybersécurité.</p>
   <p class="links"><a class="btn" href="https://www.linkedin.com/in/martin-bouvet-2465973aa">Martin Bouvet sur LinkedIn</a><a class="btn quiet" href="https://github.com/martinbouvet2000-tech">Le code sur GitHub</a></p>
   <p class="small">Ni traceur ni cookie. Mis à jour en décembre 2026.</p>
 </div></footer>

@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#1d2f6f">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=f72aa24a">
+<link rel="stylesheet" href="../../assets/site.css?v=9ac809aa">
 </head>
 <body class="case">
 <a class="skip" href="#main">Aller au contenu</a>
@@ -37,7 +37,7 @@
 <header class="chead"><div class="wrap"><h1>Nightshift</h1><p class="line">Ce que je regarde et lis devient des notes reliées pendant la nuit, et le système doit prouver qu’il a travaillé.</p><p class="links"><a class="btn" href="https://github.com/martinbouvet2000-tech/nightshift">Code source</a><a class="btn quiet" href="https://github.com/martinbouvet2000-tech/nightshift/blob/main/docs/37-nights.md">Le rapport des 37 nuits, en anglais</a></p></div><div class="wrap opening"><div class="film nightshift"><video width="1440" height="900" muted playsinline preload="none" poster="../../assets/film/nightshift.webp?v=7f878522" data-first="../../assets/film/nightshift-0.webp?v=3f6afdb0" aria-label="Un mur de béton et 37 ampoules : 22 s’allument, 5 rougeoient à peine, 10 restent éteintes."><source src="../../assets/film/nightshift.mp4?v=e4b38bbe" type="video/mp4"></video></div></div></header>
 <div class="wrap cbody">
   <dl class="facts" aria-label="Repères"><div><dt>Rôle</dt><dd>Architecture, spécification, construction</dd></div><div><dt>État</dt><dd>Open source, MIT, version 0.3</dd></div><div><dt>Tourne sur</dt><dd>Linux, Windows, Docker</dd></div><div><dt>Technique</dt><dd>Python, Node.js, Whisper, Claude</dd></div></dl>
-  <div class="visual"><figure class="fig nights"><div class="grid" aria-hidden="true"><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n1"></i><i class="n1"></i><i class="n1"></i><i class="n1"></i><i class="n1"></i><i class="n2"></i><i class="n2"></i><i class="n2"></i><i class="n2"></i><i class="n2"></i><i class="n2"></i><i class="n2"></i><i class="n2"></i><i class="n2"></i><i class="n2"></i></div><ul><li><i class="n0"></i><b>22</b> Rapport livré</li><li><i class="n1"></i><b>5</b> Lancée, rien livré</li><li><i class="n2"></i><b>10</b> Jamais lancée</li></ul><figcaption>Du 21 août au 26 septembre 2026, regroupées par résultat</figcaption></figure></div>
+  <div class="visual nightshift"><figure class="fig nights"><div class="grid" aria-hidden="true"><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n1"></i><i class="n1"></i><i class="n1"></i><i class="n1"></i><i class="n1"></i><i class="n2"></i><i class="n2"></i><i class="n2"></i><i class="n2"></i><i class="n2"></i><i class="n2"></i><i class="n2"></i><i class="n2"></i><i class="n2"></i><i class="n2"></i></div><ul><li><i class="n0"></i><b>22</b> Rapport livré</li><li><i class="n1"></i><b>5</b> Lancée, rien livré</li><li><i class="n2"></i><b>10</b> Jamais lancée</li></ul><figcaption>Du 21 août au 26 septembre 2026, regroupées par résultat</figcaption></figure></div>
   <section><h2>Le problème</h2><div><p>Une vidéo enregistrée est un favori que personne ne rouvre. Une bonne réponse de chat disparaît avec l’onglet. Je voulais un second cerveau fait de simples fichiers qui m’appartiennent, et que mes agents consultent avant de me répondre.</p></div></section>
   <section><h2>Comment ça marche</h2><div><p>Dans la journée, Nightshift collecte vidéos, podcasts et articles, transcrit ce qui n’a pas de sous-titres et en extrait outils, techniques et idées. Chaque idée est notée selon mon profil, pas selon ce qui est populaire.</p><p>À 0 h 30, un agent lit ce qui est arrivé, le relie à ce que je sais déjà et propose des changements. Je les accepte ou les refuse le matin.</p></div></section>
   <section><h2>Les 37 nuits</h2><div><p>L’agent doit finir par une ligne de preuve qui dit ce qu’il a fait. Pas de ligne, pas de succès. La règle était bonne et ne suffisait pas : un programme qui meurt, ou qui ne démarre jamais, ne peut pas signaler son absence.</p><p>J’ai comparé les journaux au calendrier. Sur 37 nuits, 22 ont livré un rapport, 5 ont démarré sans rien livrer, 10 n’ont jamais démarré. La cause de ces dernières était l’ordinateur lui-même : en veille ou éteint, et refusant les réveils programmés sur batterie.</p></div></section>
@@ -46,10 +46,11 @@
   <dl class="numbers"><div><dt>129</dt><dd>tests automatiques</dd></div><div><dt>1 080</dt><dd>notes dans mon propre coffre en septembre 2026</dd></div><div><dt>37</dt><dd>nuits comparées au calendrier</dd></div></dl>
   <nav class="pn"><a href="../#work">Tous les projets</a><a class="nx" href="cortex.html"><span>Projet suivant</span><u>Cortex</u></a></nav>
 </div>
-<script src="../../assets/site.js?v=3b75821e" defer></script>
+<script src="../../assets/site.js?v=30a6d5a8" defer></script>
 </main>
-<footer id="contact"><div class="wrap">
-  <h2>Si l’un de ces projets vous intrigue, parlons-en.</h2>
+<footer id="contact"><img class="night" src="../../assets/scene/night.webp?v=00b4e0b8" width="1920" height="1080" alt="" loading="lazy"><div class="wrap">
+  <h2>Une question sur un projet ? Écrivez-moi.</h2>
+  <p class="seek">Je cherche un stage de deux mois en juin et juillet 2027, côté business de l’IA ou de la cybersécurité.</p>
   <p class="links"><a class="btn" href="https://www.linkedin.com/in/martin-bouvet-2465973aa">Martin Bouvet sur LinkedIn</a><a class="btn quiet" href="https://github.com/martinbouvet2000-tech">Le code sur GitHub</a></p>
   <p class="small">Ni traceur ni cookie. Mis à jour en décembre 2026.</p>
 </div></footer>

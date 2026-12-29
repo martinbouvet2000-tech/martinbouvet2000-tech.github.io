@@ -5,3 +5,7 @@ src/3d/w/
 src/3d/pr_*.png
 src/3d/final_*.png
 __pycache__/
+src/3d/t_*/
+src/3d/seq/
+src/3d/mask_*.png
+src/3d/name_*.png

@@ -25,7 +25,7 @@ save(enc(dusk,AMB['dusk']),'dusk',95); save(enc(day,AMB['day']),'day',88)
 L=[glow(np.maximum(rd('l_'+i),0)) for i in IDS]; tot=sum(L)
 ch=tot/np.maximum(tot.max(2,keepdims=True),1e-4); fade=np.clip(tot.max(2,keepdims=True)/.004,0,1); ch=ch*fade+np.array([1,.52,.15])*(1-fade); 
 save(ch,'tint',80,2)
-M=[np.cbrt(np.clip(l.max(2)/S,0,1)) for l in L]+[np.zeros(L[0].shape[:2])]
+M=[np.cbrt(np.clip(l.max(2)/S,0,1)) for l in L]+[np.asarray(Image.open('mask_%s.png'%k).resize((L[0].shape[1],L[0].shape[0])))[...,3]/255.]  # last channel: what hides the name
 for j in range(3): save(np.stack(M[j*3:j*3+3],2),'l%d'%j,92)
 p=rd('pos'); far=(np.abs(p).sum(2)<1e-6)|(p[...,1]>15); d=np.where(far,0,1/(np.maximum(np.where(p[...,1]>-3,0,p[...,1]+3),-24)+32)); d=np.clip((d-1/47)/(1/24-1/47),0,1); d[far]=0
 gm=((p[...,2]<.01)&~far).astype(np.float32)
