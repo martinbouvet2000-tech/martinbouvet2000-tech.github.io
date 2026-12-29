@@ -24,6 +24,7 @@ const hashed = (f) => `${f}?v=${version(f)}`;
 const views = JSON.parse(readFileSync(join(ROOT, 'src/content/scene.json'), 'utf8'));
 const FILMS = { 'founder-os': [1280, 800], voice: [1280, 800], talos: [1600, 900], nightshift: [1440, 900], cortex: [1200, 800], 'nous-deux': [800, 1040], diavie: [1200, 800] };
 // Frames of the shot between which each caption is on screen.
+const STEPS = [1, 40, 62, 86, 112, 134, 156, 176, 200, 222, 250, 284];
 const BEATS = [[66, 98], [112, 146], [156, 194], [236, 300]];
 // Distance from the camera to the chip, in centimetres, for each frame of the shot.
 const distances = JSON.parse(readFileSync(join(ROOT, 'src/content/shot.json'), 'utf8'));
@@ -57,6 +58,7 @@ function page(t, { path, title, description, body, cls = '' }) {
 <meta name="theme-color" content="#1d2f6f">
 <link rel="icon" href="${up}assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="${up}assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function (r, m) { try { m = localStorage.getItem('motion') } catch (e) {} r.classList.add((m ? m === 'on' : !matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'full' : 'calm') })(document.documentElement)</script>
 <link rel="stylesheet" href="${up}assets/site.css?v=${version('assets/site.css')}">
 </head>
 <body class="${cls}">
@@ -77,7 +79,7 @@ ${body(up)}
   <h2>${esc(t.contact.title)}</h2>
   <p class="seek">${esc(t.contact.ask)}</p>
   <p class="links"><a class="btn" href="${LINKEDIN}">${esc(t.contact.linkedin)}</a><a class="btn quiet" href="${GITHUB}">${esc(t.contact.github)}</a></p>
-  <p class="small">${esc(t.contact.foot)} ${esc(t.ui.updated)}.${path === 'index.html' ? ` ${esc(t.hero.note)}` : ''}</p>
+  <p class="small">${esc(t.contact.foot)} ${esc(t.ui.updated)}.${path === 'index.html' ? ` ${esc(t.hero.note)}` : ''}<br><button type="button" class="anim" data-on="${esc(t.ui.animate)}" hidden>${esc(t.ui.still)}</button></p>
 </div></footer>
 </body>
 </html>
@@ -116,12 +118,12 @@ function shot(p, up, lazy = true) {
   return `<img src="${up}assets/img/${file}" width="${w}" height="${h}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ''}>`;
 }
 
-// The shot: scrolling drives one camera move, from the city to the chip. Without motion it reads as four stills.
+// The shot: scrolling drives one camera move, from the city to the chip. With animations switched off it becomes twelve stills that fade as you scroll.
 const words = (x) => esc(x).split(' ').map((w, i) => `<span class="w"><span style="--i:${i}">${w}</span></span>`).join(' ');
 function trip(t, up) {
   const f = (n) => `${up}${hashed(`assets/film/${n}`)}`;
   return `<section class="trip" id="trip" aria-label="${esc(t.trip.label)}"><div class="reel">
-  <div class="screen" data-d="${f('shot.mp4')}" data-s="${f('shot-s.mp4')}" data-m="${f('shot-m.mp4')}"></div>
+  <div class="screen" data-d="${f('shot.mp4')}" data-s="${f('shot-s.mp4')}" data-m="${f('shot-m.mp4')}" data-steps='${JSON.stringify(STEPS.map((n) => [n, f(`step-${n}.webp`), f(`step-m-${n}.webp`)]))}'></div>
   <p class="far" aria-hidden="true"><span>${esc(t.trip.far)}</span><b id="far"></b></p>
   ${t.trip.beats.map((b, i) => `<div class="beat" data-in="${BEATS[i][0]}" data-out="${BEATS[i][1]}"><img class="still" src="${f(`shot-${i}.webp`)}" width="1600" height="900" loading="lazy" alt="${esc(b.alt)}"><div class="cue"><h2>${words(b.title)}</h2><p>${esc(b.text(counts))}</p></div></div>`).join('\n  ')}
 </div></section>`;
@@ -149,6 +151,7 @@ function home(t) {
     </div>
   </div>
   <button type="button" class="pause" id="pause" hidden>${esc(h.pause)}</button>
+  <button type="button" class="anim go" data-on="${esc(t.ui.animate)}" hidden>${esc(t.ui.animate)}</button>
 </section>
 ${trip(t, up)}</div>
 <div class="dusk">

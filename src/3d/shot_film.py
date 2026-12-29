@@ -19,3 +19,8 @@ for i,f in enumerate((86,134,176,284)): Image.open(f'{T}{f:04d}.png').convert('R
 if not dr or '-t' in sys.argv:
     subprocess.run(['ffmpeg','-y','-loglevel','error','-framerate','24','-start_number','100','-i',T+'%04d.png','-frames:v','170','-vf',H+',format=yuv420p','-c:v','libx264','-preset','slow','-crf','26','-movflags','+faststart',O+'talos.mp4'],check=True)
     Image.open(f'{T}0284.png').convert('RGB').resize((1600,900),Image.LANCZOS).save(O+'talos.webp',quality=80,method=6); Image.open(f'{T}0100.png').convert('RGB').resize((1600,900),Image.LANCZOS).save(O+'talos-0.webp',quality=80,method=6)
+# The same camera move as twelve stills, for whoever has animations switched off
+STEPS=(1,40,62,86,112,134,156,176,200,222,250,284)
+for f in STEPS:
+    a=Image.open(f'{T}{f:04d}.png').convert('RGB').resize((1600,900),Image.LANCZOS); a.save(f'{O}step-{f}.webp',quality=78,method=6)
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-i',O+'shot-m.mp4','-vf',f"select=eq(n\\,{f-1})",'-frames:v','1','-c:v','libwebp','-quality','80',f'{O}step-m-{f}.webp'],check=True)

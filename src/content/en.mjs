@@ -6,7 +6,7 @@ export default {
   },
   ui: {
     skip: 'Skip to content', work: 'Work', about: 'About', contact: 'Contact', home: 'Martin Bouvet, home',
-    read: 'Read the case study', next: 'Next project', back: 'All projects', facts: 'Facts', updated: 'Last updated December 2026',
+    read: 'Read the case study', next: 'Next project', back: 'All projects', facts: 'Facts', animate: 'Play the animations', still: 'Turn animations off', updated: 'Last updated December 2026',
     notfound: 'This page does not exist.', notfoundLink: 'Go to the home page',
   },
   hero: {

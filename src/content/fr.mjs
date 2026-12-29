@@ -6,7 +6,7 @@ export default {
   },
   ui: {
     skip: 'Aller au contenu', work: 'Projets', about: 'Profil', contact: 'Contact', home: 'Martin Bouvet, accueil',
-    read: 'Lire l’étude de cas', next: 'Projet suivant', back: 'Tous les projets', facts: 'Repères', updated: 'Mis à jour en décembre 2026',
+    read: 'Lire l’étude de cas', next: 'Projet suivant', back: 'Tous les projets', facts: 'Repères', animate: 'Lancer les animations', still: 'Couper les animations', updated: 'Mis à jour en décembre 2026',
     notfound: 'Cette page n’existe pas.', notfoundLink: 'Aller à l’accueil',
   },
   hero: {
