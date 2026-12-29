@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Talos, Martin Bouvet</title>
-<meta name="description" content="Founder OS à la voix : demander à Siri, entendre la réponse quelques secondes plus tard.">
+<meta name="description" content="Founder OS à la voix : demander à Siri, entendre la réponse quelques secondes plus tard.">
 <link rel="canonical" href="https://martinbouvet2000-tech.github.io/fr/work/talos.html">
 <link rel="alternate" hreflang="en" href="https://martinbouvet2000-tech.github.io/work/talos.html">
 <link rel="alternate" hreflang="fr" href="https://martinbouvet2000-tech.github.io/fr/work/talos.html">
 <link rel="alternate" hreflang="x-default" href="https://martinbouvet2000-tech.github.io/work/talos.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Talos, Martin Bouvet">
-<meta property="og:description" content="Founder OS à la voix : demander à Siri, entendre la réponse quelques secondes plus tard.">
+<meta property="og:description" content="Founder OS à la voix : demander à Siri, entendre la réponse quelques secondes plus tard.">
 <meta property="og:url" content="https://martinbouvet2000-tech.github.io/fr/work/talos.html">
-<meta property="og:image" content="https://martinbouvet2000-tech.github.io/assets/og-fr.png">
+<meta property="og:image" content="https://martinbouvet2000-tech.github.io/assets/og-fr.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1d2f6f">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=f78e791b">
+<link rel="stylesheet" href="../../assets/site.css?v=f72aa24a">
 </head>
 <body class="case">
 <a class="skip" href="#main">Aller au contenu</a>
@@ -34,17 +34,18 @@
   </nav>
 </div></header>
 <main id="main">
-<header class="chead"><div class="wrap"><h1>Talos</h1><p class="line">Founder OS à la voix : demander à Siri, entendre la réponse quelques secondes plus tard.</p></div></header>
+<header class="chead"><div class="wrap"><h1>Talos</h1><p class="line">Founder OS à la voix : demander à Siri, entendre la réponse quelques secondes plus tard.</p></div><div class="wrap opening"><div class="film talos"><video width="1280" height="800" muted playsinline preload="none" poster="../../assets/film/talos.webp?v=360420d3" data-first="../../assets/film/talos-0.webp?v=804465d7" aria-label="Un téléphone sur un bureau la nuit, qui écoute puis répond, avec la ville par la fenêtre."><source src="../../assets/film/talos.mp4?v=55163ca5" type="video/mp4"></video></div></div></header>
 <div class="wrap cbody">
   <dl class="facts" aria-label="Repères"><div><dt>Rôle</dt><dd>Conception et construction</dd></div><div><dt>État</dt><dd>Construit, code privé</dd></div><div><dt>Tourne sur</dt><dd>Un raccourci iPhone et mon ordinateur</dd></div><div><dt>Technique</dt><dd>Raccourcis iOS, Tailscale, Node.js</dd></div></dl>
-  <div class="visual"><figure class="fig talk"><p class="me">Dis Siri, appel Talos.</p><p class="it">Je t’écoute.</p><p class="me">Qu’est-ce que je rends demain ?</p><p class="it">Rien demain. Le cas de marketing est pour jeudi.</p><figcaption>Échange d’exemple. Objectif fixé avant la première ligne de code : une question simple, une réponse parlée en moins de 10 secondes.</figcaption></figure></div>
+  <div class="visual"><figure class="fig talk"><p class="me">Dis Siri, appel Talos.</p><p class="it">Je t’écoute.</p><p class="me">Qu’est-ce que je rends demain ?</p><p class="it">Rien demain. Le cas de marketing est pour jeudi.</p><figcaption>Échange d’exemple. Objectif fixé avant la première ligne de code : une question simple, une réponse parlée en moins de 10 secondes.</figcaption></figure></div>
   <section><h2>Le problème</h2><div><p>Un système enfermé dans une messagerie ne sert qu’avec un clavier et une main libre. Je voulais joindre le mien en parlant, depuis un téléphone dans la poche.</p></div></section>
   <section><h2>Comment ça marche</h2><div><p>Un raccourci nommé Talos prend la dictée et envoie le texte, par un réseau privé, à un petit serveur sur mon ordinateur. Ce serveur n’accepte rien depuis l’internet public.</p><p>La question prend ensuite les trois mêmes circuits qu’un message écrit. La réponse est réécrite pour être entendue, pas lue, et Siri la prononce.</p></div></section>
   <section><h2>Les décisions qui comptent</h2><div><ul class="dec"><li><b>Une limite avant le code.</b> Une question simple doit obtenir une réponse parlée en moins de 10 secondes. Cet objectif a choisi l’architecture.</li><li><b>Jamais de silence.</b> Au bout de 25 secondes, Talos annonce qu’il répondra sur Telegram, et le fait.</li><li><b>Une porte vocale reste une porte.</b> Un code secret est vérifié, et cinq erreurs la ferment pendant 15 minutes.</li><li><b>Une mémoire courte.</b> Les trois derniers échanges restent dix minutes en mémoire vive, jamais sur le disque.</li></ul></div></section>
-  <section><h2>Les limites</h2><div><p>Talos a besoin que mon ordinateur soit allumé et connecté. C’est une voix pour les agents, pas un modèle qui tourne sur le téléphone : aujourd’hui, il ne marche pas hors ligne. C’est la direction que je veux explorer.</p></div></section>
+  <section><h2>Les limites</h2><div><p>Talos a besoin que mon ordinateur soit allumé et connecté. C’est une voix pour les agents, pas un modèle qui tourne sur le téléphone : aujourd’hui, il ne marche pas hors ligne. C’est la direction que je veux explorer.</p></div></section>
   <dl class="numbers"><div><dt>25 s</dt><dd>avant de passer sur Telegram</dd></div><div><dt>3</dt><dd>échanges retenus, puis oubliés</dd></div><div><dt>0</dt><dd>port ouvert sur internet</dd></div></dl>
   <nav class="pn"><a href="../#work">Tous les projets</a><a class="nx" href="nightshift.html"><span>Projet suivant</span><u>Nightshift</u></a></nav>
 </div>
+<script src="../../assets/site.js?v=3b75821e" defer></script>
 </main>
 <footer id="contact"><div class="wrap">
   <h2>Si l’un de ces projets vous intrigue, parlons-en.</h2>

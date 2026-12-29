@@ -1,0 +1,7 @@
+src/3d/p_*/
+src/3d/f_*/
+src/3d/enc_*/
+src/3d/w/
+src/3d/pr_*.png
+src/3d/final_*.png
+__pycache__/

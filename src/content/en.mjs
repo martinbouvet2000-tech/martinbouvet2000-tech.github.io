@@ -13,8 +13,8 @@ export default {
     title: 'I run a small company of AI agents. Ask it something.',
     intro: ({ active, total }) => `${total} agents designed, ${active} active, one window each. Pick a question and watch who answers it, how long it takes and what it costs.`,
     pick: 'Pick a question', idle: 'The lit windows are the agents switched on.',
-    note: 'A replay with example answers, not a live call. 21 s is a measured median from October 2026. The two shorter times are what those routes were designed for.',
-    db: 'Database', desk: 'Fast desk', city: 'Skyline of Founder OS: each building is a section, each window an agent.',
+    note: 'A replay with example answers, not a live call. 21 s is a measured median from October 2026. The two shorter times are what those routes were designed for. The city and the films are 3D renders made for this page.',
+    db: 'Database', desk: 'Fast desk', city: 'Founder OS as a small city of concrete at nightfall: each building is a section, each lit window an active agent.', pause: 'Pause motion', play: 'Resume motion',
     speed: 'shown 4 times faster',
     questions: [
       { q: 'What is due this week?', route: 'Straight from the database', target: ['db'], seconds: 0.8, rate: 1, time: 'under 1 s', cost: 'no model, €0',
@@ -27,6 +27,12 @@ export default {
         steps: ['The chief reads the request and its context', 'It picks the section that owns the job', 'Documents opens a brief: grading criteria, limits, plan'],
         a: 'Documents has it. You will get the brief to approve before anything is made.' },
     ],
+  },
+  films: {
+    'founder-os': 'Steel balls wait behind a single gate in a concrete tray, then three gates open and they flow.',
+    talos: 'A phone on a desk at night, listening and then answering, with the city in the window.',
+    nightshift: 'A concrete wall with 37 bulbs: 22 light up, 5 barely glow, 10 stay dark.',
+    cortex: 'Cortex on a laptop, showing a study sheet.', 'nous-deux': 'Awy on a phone, with two clocks and a countdown.', diavie: 'The Diavie home page on a laptop.',
   },
   featured: {
     title: 'Three systems, one idea',

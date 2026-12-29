@@ -1,92 +1,270 @@
-// The replay in the hero. Everything else on the site works without JavaScript.
+// The city in the hero is lit in real time. Each section of the company was rendered once with only
+// its own lights on; adding those renders together, in linear light, relights the scene for real.
+// Without JavaScript or WebGL the page shows a still image and stays complete.
 (() => {
   const $ = (id) => document.getElementById(id);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+  const root = document.documentElement;
+
+  // Films: play once when they come into view, again on hover. Nothing loads before that.
+  const films = [...document.querySelectorAll('.film video')];
+  const play = (v) => { v.closest('.film').classList.remove('playing'); void v.offsetWidth; v.closest('.film').classList.add('playing'); v.currentTime = 0; v.play().catch(() => {}); };
+  if (!calm && 'IntersectionObserver' in window) {
+    root.classList.add('motion');
+    const near = new IntersectionObserver((all) => all.forEach((e) => { if (e.isIntersecting) { e.target.preload = 'auto'; near.unobserve(e.target); } }), { rootMargin: '900px 0px' });
+    const seen = new IntersectionObserver((all) => all.forEach((e) => { if (e.isIntersecting) { play(e.target); seen.unobserve(e.target); } }), { threshold: 0.45 });
+    films.forEach((v) => { if (v.dataset.first) v.poster = v.dataset.first; near.observe(v); seen.observe(v); v.closest('a, .film').addEventListener('mouseenter', () => { if (v.ended) play(v); }); });
+  }
+
+  const stage = $('stage');
+  if (!stage) return;
   const data = JSON.parse($('data').textContent);
-  const city = $('city');
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const phone = matchMedia('(max-width: 860px)').matches;
+  const view = data.views[phone ? 'm' : 'd'];
+  const box = $('view');
+  const canvas = $('scene');
   const buttons = [...document.querySelectorAll('[data-q]')];
   const number = new Intl.NumberFormat(data.lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-  let run = 0;
-  let spark;
+  const IDS = ['patron', 'db', 'desk', 'documents', 'business', 'school', 'studio', 'doctor'];
+  const BASE = [0.95, 0.5, 0.5, 0.85, 0.85, 0.85, 0.85, 0.85];
 
-  // Opening: the agents on duty switch their lights on.
-  document.documentElement.classList.add('js');
-  city.querySelectorAll('.on').forEach((w, i) => { w.style.transitionDelay = still ? '0s' : `${0.25 + ((i * 7) % 17) * 0.07}s`; });
-  requestAnimationFrame(() => requestAnimationFrame(() => city.classList.add('awake')));
-  setTimeout(() => city.querySelectorAll('.on').forEach((w) => { w.style.transitionDelay = ''; }), 2200);
+  /* Lights: current level, target level, one per section */
+  const now = BASE.slice();
+  let aim = BASE.slice();
+  let night = 1;
+  let nightAim = 1;
+  let zoom = 0;
+  const mouse = [0, 0];
+  const mouseAim = [0, 0];
+  let paused = calm;
 
-  const wait = (ms) => new Promise((done) => setTimeout(done, ms));
-  const building = (id) => city.querySelector(`[data-id="${id}"]`);
-  const light = (id) => building(id).classList.add('hit');
-
-  function centre(el) {
-    const a = el.getBoundingClientRect();
-    const c = city.getBoundingClientRect();
-    return [a.left - c.left + a.width / 2, a.top - c.top + a.height / 2];
+  /* Name tags follow the same crop as the picture */
+  const tags = {};
+  for (const [id, name] of Object.entries(data.names)) {
+    tags[id] = Object.assign(document.createElement('span'), { className: 'tag', textContent: name });
+    box.append(tags[id]);
   }
+  function crop() {
+    const w = box.clientWidth;
+    const h = box.clientHeight;
+    const k = Math.max(w / view.w, h / view.h);
+    return { w, h, k, x: (w - view.w * k) * view.fx, y: (h - view.h * k) * view.fy };
+  }
+  function place() {
+    const c = crop();
+    for (const [id, tag] of Object.entries(tags)) {
+      const [x0, y0, x1] = view.pos[id];
+      tag.style.transform = `translate(${c.x + ((x0 + x1) / 2) * view.w * c.k}px, ${c.y + y0 * view.h * c.k}px) translate(-50%, -100%)`;
+    }
+  }
+  place();
+  new ResizeObserver(place).observe(box);
 
-  async function fly(from, to, ms) {
-    if (still) return;
-    spark?.remove();
-    spark = Object.assign(document.createElement('span'), { className: 'spark' });
-    city.append(spark);
-    const [x0, y0] = centre(from);
-    const [x1, y1] = centre(to);
-    const top = Math.min(y0, y1) - 30;
-    const frames = Array.from({ length: 21 }, (_, i) => {
-      const t = i / 20;
-      const x = x0 + (x1 - x0) * t;
-      const y = (1 - t) ** 2 * y0 + 2 * t * (1 - t) * top + t ** 2 * y1;
-      return { transform: `translate(${x}px, ${y}px)` };
+  const VERT = 'attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0.,1.);}';
+  const FRAG = `precision highp float;varying vec2 v;
+uniform sampler2D day,dusk,tint,l0,l1,l2,geo;uniform vec4 fit;uniform vec2 shift;uniform vec4 a,b;uniform float night,time,zoom,dim;
+vec3 sq(vec3 c){return c*c;}
+vec3 cb(vec3 c){return c*c*c;}
+vec3 agx(vec3 c){
+ c=mat3(.6274,.0691,.0164,.3293,.9195,.0880,.0433,.0113,.8956)*c;
+ c=mat3(.856627153315983,.137318972929847,.11189821299995,.0951212405381588,.761241990602591,.0767994186031903,.0482516061458583,.101439036467562,.811302368396859)*c;
+ c=clamp((log2(max(c,1e-10))+12.47393)/16.499999,0.,1.);
+ vec3 x2=c*c,x4=x2*x2;c=15.5*x4*x2-40.14*x4*c+31.96*x4-6.868*x2*c+.4298*x2+.1191*c-.00232;
+ c=mat3(1.1271005818144368,-.1413297634984383,-.14132976349843826,-.11060664309660323,1.157823702216272,-.11060664309660294,-.016493938717834573,-.016493938717834257,1.2519364065950405)*c;
+ c=pow(max(c,0.),vec3(2.2));
+ c=clamp(mat3(1.6605,-.1246,-.0182,-.5876,1.1329,-.1006,-.0728,-.0083,1.1187)*c,0.,1.);
+ return mix(1.055*pow(c,vec3(1./2.4))-.055,c*12.92,step(c,vec3(.0031308)));}
+float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+void main(){
+ vec2 uv=vec2(v.x*.5+.5,.5-v.y*.5)*fit.xy+fit.zw;
+ vec2 g=texture2D(geo,uv).rg;
+ vec2 q=uv+shift*(g.r-.45);
+ q=mix(q,vec2(.6,.72)+(q-vec2(.6,.72))*.955,zoom*(.35+g.r));
+ g=texture2D(geo,q).rg;
+ float far=clamp((q.y-.74)*4.,.12,1.);
+ q+=g.g*far*vec2(sin(q.y*420.+time*1.1+q.x*9.)*.0004,sin(q.y*260.-time*1.4+q.x*7.)*.0006);
+ vec3 amb=mix(sq(texture2D(day,q).rgb)*2.6,sq(texture2D(dusk,q).rgb)*1.4*dim,night);
+ vec3 m0=cb(texture2D(l0,q).rgb),m1=cb(texture2D(l1,q).rgb),m2=cb(texture2D(l2,q).rgb);
+ float lamp=dot(m0,a.xyz)+dot(m1,vec3(a.w,b.xy))+dot(m2.xy,b.zw);
+ vec3 c=agx(amb+texture2D(tint,q).rgb*lamp*9.);
+ gl_FragColor=vec4(c+(hash(gl_FragCoord.xy)-.5)/170.,1.);}`;
+
+  let draw = () => {};
+  async function start() {
+    const gl = canvas.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'high-performance' });
+    if (!gl || gl.getParameter(gl.MAX_TEXTURE_SIZE) < view.w) throw new Error('no webgl');
+    const names = ['day', 'dusk', 'tint', 'l0', 'l1', 'l2', 'geo'];
+    const images = await Promise.all(names.map((n) => new Promise((ok, no) => {
+      const i = new Image();
+      i.onload = () => ok(i);
+      i.onerror = no;
+      i.src = view.files[n];
+    })));
+    await Promise.all(images.map((i) => i.decode?.()));
+    const program = gl.createProgram();
+    for (const [type, text] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]]) {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, text);
+      gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+      gl.attachShader(program, s);
+    }
+    gl.linkProgram(program);
+    gl.useProgram(program);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.bindAttribLocation(program, 0, 'p');
+    gl.vertexAttribPointer(gl.getAttribLocation(program, 'p'), 2, gl.FLOAT, false, 0, 0);
+    images.forEach((img, i) => {
+      gl.activeTexture(gl.TEXTURE0 + i);
+      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+      for (const [a, b] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, a, b);
+      gl.uniform1i(gl.getUniformLocation(program, names[i]), i);
     });
-    const own = spark;
-    await own.animate(frames, { duration: ms, easing: 'cubic-bezier(.4,0,.3,1)', fill: 'forwards' }).finished.catch(() => {});
-    own.remove();
+    const u = Object.fromEntries(['fit', 'shift', 'a', 'b', 'night', 'time', 'zoom', 'dim'].map((n) => [n, gl.getUniformLocation(program, n)]));
+    canvas.addEventListener('webglcontextlost', () => { draw = () => {}; stage.classList.remove('live'); });
+    let dim = 1;
+    draw = (t) => {
+      const c = crop();
+      const ratio = Math.min(devicePixelRatio || 1, phone ? 2 : 1.6);
+      const w = Math.round(c.w * ratio);
+      const h = Math.round(c.h * ratio);
+      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
+      dim += ((stage.classList.contains('busy') ? 0.62 : 1) - dim) * 0.05;
+      gl.uniform4f(u.fit, c.w / (view.w * c.k), c.h / (view.h * c.k), -c.x / (view.w * c.k), -c.y / (view.h * c.k));
+      gl.uniform2f(u.shift, mouse[0], mouse[1]);
+      gl.uniform4f(u.a, ...now.slice(0, 4));
+      gl.uniform4f(u.b, ...now.slice(4));
+      gl.uniform1f(u.night, night);
+      gl.uniform1f(u.time, t / 1000);
+      gl.uniform1f(u.zoom, zoom);
+      gl.uniform1f(u.dim, dim);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+    return true;
   }
 
-  async function play(i) {
+  let visible = true;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(stage);
+  let last = 0;
+  let clock = 0;
+  function frame(t) {
+    requestAnimationFrame(frame);
+    const dt = Math.min(t - last, 60);
+    last = t;
+    if (!visible || document.hidden) return;
+    const settle = now.some((n, i) => Math.abs(n - aim[i]) > 0.003) || Math.abs(night - nightAim) > 0.002;
+    if (paused && !settle && !(calm && !clock)) return;
+    if (!paused || !clock) clock += dt || 1;
+    const ease = 1 - Math.exp(-dt / 150);
+    now.forEach((n, i) => { now[i] += (aim[i] - n) * (calm ? 1 : ease); });
+    if (!paused) {
+      const sway = phone ? Math.sin(t / 3400) * 0.0045 : 0;
+      mouse[0] += (mouseAim[0] + sway - mouse[0]) * 0.05;
+      mouse[1] += (mouseAim[1] - mouse[1]) * 0.05;
+    }
+    draw(clock);
+  }
+  if (!phone) {
+    addEventListener('pointermove', (e) => {
+      mouseAim[0] = (e.clientX / innerWidth - 0.5) * 0.017;
+      mouseAim[1] = (e.clientY / innerHeight - 0.5) * 0.006;
+    }, { passive: true });
+  }
+
+  /* Opening: the afternoon ends, then the active agents switch their lights on */
+  let opening = false;
+  async function open() {
+    opening = true;
+    night = 0; nightAim = 1; zoom = 1;
+    now.fill(0);
+    aim = now.slice();
+    draw(0);
+    stage.classList.add('live');
+    const begin = performance.now();
+    (function dusk() {
+      const k = Math.min((performance.now() - begin - 350) / 3000, 1);
+      const s = k <= 0 ? 0 : k * k * (3 - 2 * k);
+      night = opening ? s : 1;
+      const z = Math.min((performance.now() - begin) / 5200, 1);
+      zoom = (1 - z) ** 3;
+      if (z < 1) requestAnimationFrame(dusk);
+    })();
+    await wait(1500);
+    for (const i of [5, 4, 6, 1, 3, 7, 2, 0]) {
+      if (!opening) return;
+      now[i] = BASE[i] * 0.55;
+      aim[i] = 0;
+      await wait(70);
+      if (!opening) return;
+      aim[i] = BASE[i];
+      await wait(i === 2 ? 420 : 190);
+    }
+    opening = false;
+  }
+
+  const still = stage.querySelector('img');
+  if (!calm) stage.classList.add('dark');
+  const late = setTimeout(() => stage.classList.remove('dark'), 5000);
+  start().then(() => {
+    clearTimeout(late);
+    requestAnimationFrame(frame);
+    if (calm || !stage.classList.contains('dark') || run) { stage.classList.add('live'); draw(1); } else open();
+    stage.classList.remove('dark');
+    $('pause').hidden = calm;
+  }).catch(() => { clearTimeout(late); stage.classList.remove('dark', 'live'); still.loading = 'eager'; });
+
+  $('pause').addEventListener('click', () => {
+    paused = !paused;
+    $('pause').textContent = paused ? data.play : data.pause;
+  });
+
+  /* The replay: light goes where the question goes */
+  let run = 0;
+  async function ask(i) {
     const id = ++run;
     const live = () => id === run;
     const q = data.questions[i];
-    const total = still ? 0 : (q.seconds * 1000) / q.rate;
+    const total = calm ? 0 : (q.seconds * 1000) / q.rate;
+    opening = false;
     buttons.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
     document.querySelector('.idle').hidden = true;
     document.querySelector('.run').hidden = false;
-    city.classList.add('busy');
-    city.querySelectorAll('.hit').forEach((b) => b.classList.remove('hit'));
-    spark?.remove();
+    stage.classList.add('busy');
+    if (phone) document.querySelector('.out').scrollIntoView({ block: 'end', behavior: calm ? 'auto' : 'smooth' });
+    Object.values(tags).forEach((t) => t.classList.remove('hit'));
     $('ans').textContent = '';
     $('route').textContent = q.route;
-    $('speed').textContent = q.rate > 1 && !still ? data.speed : '';
+    $('speed').textContent = q.rate > 1 && !calm ? data.speed : '';
+    aim = BASE.map((b) => b * 0.07);
 
-    const start = performance.now();
+    const begin = performance.now();
     (function tick() {
       if (!live()) return;
-      const t = total ? Math.min((performance.now() - start) / total, 1) : 1;
+      const t = total ? Math.min((performance.now() - begin) / total, 1) : 1;
       $('clock').textContent = number.format(t * q.seconds);
       $('step').textContent = q.steps[Math.min(Math.floor(t * q.steps.length), q.steps.length - 1)];
       if (t < 1) requestAnimationFrame(tick);
     })();
-
-    let from = buttons[i];
-    const hop = Math.min(700, total * 0.6);
     for (const [k, target] of q.target.entries()) {
-      if (k) await wait(total * 0.45);
+      await wait(k ? total * 0.5 : Math.min(260, total * 0.3));
       if (!live()) return;
-      await fly(from, building(target).querySelector('i'), hop);
-      if (!live()) return;
-      light(target);
-      from = building(target).querySelector('i');
+      aim[IDS.indexOf(target)] = 2.1;
+      tags[target].classList.add('hit');
     }
-    await wait(Math.max(0, start + total - performance.now()));
+    await wait(Math.max(0, begin + total - performance.now()));
     if (!live()) return;
-    city.classList.remove('busy');
+    stage.classList.remove('busy');
+    aim = BASE.map((b, k) => (q.target.includes(IDS[k]) ? 1.9 : b * 0.1));
     const answer = document.createElement('p');
     answer.textContent = q.a;
     const bill = document.createElement('p');
     bill.textContent = `${q.time}, ${q.cost}`;
     $('ans').append(answer, bill);
   }
-
-  buttons.forEach((b, i) => b.addEventListener('click', () => play(i)));
+  buttons.forEach((b, i) => b.addEventListener('click', () => ask(i)));
 })();
