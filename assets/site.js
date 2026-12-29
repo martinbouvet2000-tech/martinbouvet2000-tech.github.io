@@ -47,7 +47,7 @@
     const plate = Object.assign(document.createElement('img'), { alt: '' });
     screen.append(plate);
     const hero = document.querySelector('.hero');
-    const pin = () => { hero.style.top = `${Math.min(0, innerHeight - hero.offsetHeight)}px`; }; // taller than the screen: let it scroll to its end first
+    const pin = () => { if (!narrow) hero.style.top = `${Math.min(0, innerHeight - hero.offsetHeight)}px`; }; // taller than the screen: let it scroll to its end first
     let want = START;
     let at = START;
     const load = async (src) => {
@@ -111,6 +111,7 @@
     })();
     addEventListener('scroll', read, { passive: true });
     addEventListener('resize', () => { pin(); read(); });
+    if ('ResizeObserver' in window) new ResizeObserver(() => { pin(); read(); }).observe(hero); // an answer makes it taller
     pin();
     read();
   }

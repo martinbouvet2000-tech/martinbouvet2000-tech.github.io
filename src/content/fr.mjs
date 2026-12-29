@@ -11,9 +11,9 @@ export default {
   },
   hero: {
     title: 'Étudiant à emlyon, je construis des agents IA qui travaillent pour moi. Posez-leur une question.',
-    intro: ({ active, total }) => `${total} agents conçus, ${active} actifs, une fenêtre chacun. Choisissez une question et regardez qui répond, en combien de temps et à quel coût.`,
+    intro: ({ active, total }) => `${total} agents conçus, ${active} actifs, une fenêtre chacun. Et Talos, mon IA locale, qui répond même sans Wi-Fi.`,
     pick: 'Choisir une question', idle: 'Les fenêtres allumées sont les agents activés.',
-    note: 'Un rejeu avec des réponses d’exemple, pas un appel en direct. 21 s est une médiane mesurée en octobre 2026. Les deux temps plus courts sont ceux visés à la conception de ces circuits. La ville et les films sont des rendus 3D faits pour cette page.',
+    note: 'Un rejeu avec des réponses d’exemple, pas un appel en direct. 21 s est la médiane de 76 échanges, mesurée en octobre 2026 avant correction. Les deux temps plus courts sont ceux visés à la conception de ces circuits. La ville et les films sont des rendus 3D faits pour cette page.',
     db: 'Base', desk: 'Guichet', city: 'Founder OS en petite ville de béton à la tombée de la nuit : chaque immeuble est une section, chaque fenêtre allumée un agent actif.', pause: 'Arrêter le mouvement', play: 'Reprendre le mouvement',
     speed: 'montré 4 fois plus vite',
     questions: [
@@ -31,7 +31,7 @@ export default {
   trip: { label: 'De la ville à la puce', far: 'Distance à la puce', beats: [
     { title: 'Derrière cette fenêtre, un ordinateur.', text: () => 'Une version de cinéma. Le vrai Talos, mon IA locale, tient sur un portable.', alt: 'Un bureau en béton la nuit, avec des livres, un écran et un ordinateur vitré.' },
     { title: 'Talos pense ici, même sans Wi-Fi.', text: () => 'Qwen3.5, un modèle ouvert de 4 milliards de paramètres, sur ma propre machine.', alt: 'L’ordinateur ouvert, trois ventilateurs cerclés de lumière ambrée.' },
-    { title: 'Pour réfléchir plus loin, une carte NVIDIA.', text: () => 'Un DeepSeek R1 distillé tourne sur une T4 louée, que j’allume à la main. La carte dessinée ici est générique.', alt: 'Une carte graphique en vue éclatée : capot, radiateur en cuivre, circuit et puce.' },
+    { title: 'Pour aller plus loin, une carte louée.', text: () => 'Un DeepSeek R1 distillé tourne sur une NVIDIA T4, que j’allume à la main. La carte dessinée ici est générique.', alt: 'Une carte graphique en vue éclatée : capot, radiateur en cuivre, circuit et puce.' },
     { title: 'Vue de près, une puce ressemble à une ville. La mienne est peuplée d’agents.', text: ({ active, total }) => `Founder OS : ${total} agents conçus, ${active} actifs.`, alt: 'La surface de la puce vue de très près, comme une ville la nuit avec des rues de lumière.' },
   ] },
   films: {
@@ -44,7 +44,7 @@ export default {
   featured: {
     title: 'Trois systèmes, une idée',
     intro: 'La machine fait le travail, je vérifie avec des mesures, et c’est moi qui décide.',
-    'founder-os': { title: 'Le frein était un verrou, pas le modèle', text: 'J’ai mesuré 76 échanges réels avant de changer quoi que ce soit. Le modèle répondait dans un temps correct. Les demandes attendaient derrière un verrou partagé par tous les agents. J’ai donc séparé les verrous, puis créé trois circuits pour que les questions simples n’arrivent jamais au plus cher.',
+    'founder-os': { title: 'Le frein était un verrou, pas le modèle', text: 'J’ai mesuré 76 échanges réels avant de changer quoi que ce soit. Le modèle répondait dans un temps correct. Les demandes attendaient derrière un verrou partagé par tous les agents. J’ai donc séparé les verrous, puis créé trois circuits pour que les questions simples évitent le plus souvent le circuit le plus cher.',
       chart: 'Temps de réponse avant correction, 76 échanges', rows: [['La moitié des réponses', 21], ['Trois quarts', 55], ['Neuf sur dix', 103]], target: 'Cible pour neuf sur dix : 45 s' },
     voice: { title: 'Lui parler, sans écran', text: 'Un raccourci Siri envoie ma question, par un réseau privé, aux agents de Founder OS. La réponse est réécrite pour être entendue, puis Siri la prononce.',
       talk: [['it', 'Je t’écoute.'], ['me', 'Qu’est-ce que je rends demain ?'], ['it', 'Rien demain. Le cas de marketing est pour jeudi.']], caption: 'Échange d’exemple. Objectif fixé avant la première ligne de code : une question simple, une réponse parlée en moins de 10 secondes.' },
@@ -66,9 +66,9 @@ export default {
   ] },
   where: { title: 'Ce qui tourne où', text: 'Je préfère le dire clairement plutôt que de laisser le mot « IA » parler à ma place.',
     local: ['Sur mon ordinateur', ['Le planificateur, les boîtes aux lettres et la base de données', 'L’aiguillage : décider quelle question a besoin d’un modèle', 'Talos, avec Qwen3.5, un modèle ouvert de 4 milliards de paramètres', 'La transcription de la parole, avec Whisper', 'La recherche dans les notes']],
-    cloud: ['Dans le cloud', ['Le raisonnement des agents de Founder OS, avec Claude en trois tailles : petit pour trier, moyen pour diriger, grand pour fabriquer et relire', 'La réflexion poussée de Talos, sur une carte NVIDIA T4 louée que j’allume à la main']],
+    cloud: ['Dans le cloud', ['Le raisonnement des agents de Founder OS, avec Claude en trois tailles : petit pour trier, moyen pour diriger, grand pour fabriquer et relire', 'La réflexion poussée de Talos, sur une carte NVIDIA T4 louée que j’allume à la main', 'Le travail de nuit de Nightshift, avec Claude']],
     nextTitle: 'Ce que je veux tester ensuite', next: 'Lequel de ces niveaux les modèles locaux de Talos pourraient prendre, en commençant par le guichet : des questions courtes, sans outils, avec un repli clair en cas de doute. Sur un projet précédent, passer de modèles gratuits limités en débit à un modèle local a ramené une exécution de plus de 20 minutes à environ une.' },
-  about: { title: 'Profil', text: ['J’étudie le business. Depuis février 2026, je construis aussi des systèmes d’IA.', 'Je suis en première année du Global BBA d’emlyon, à Lyon. Je conçois l’architecture, j’écris les spécifications et je construis avec Claude Code. Je décide de ce qu’on fabrique, de la façon dont ça peut casser et de comment on le saura, puis je lis ce que disent les chiffres.', 'Je cherche un stage de deux mois en juin et juillet 2027, côté business de l’IA ou de la cybersécurité.'],
+  about: { title: 'Profil', text: ['J’étudie le business. Depuis février 2026, je construis aussi des systèmes d’IA.', 'Je suis en première année du Global BBA d’emlyon, à Lyon. Je conçois l’architecture, j’écris les spécifications et je construis avec Claude Code. Je décide de ce qu’on fabrique, de ce qui peut casser et de la façon de le détecter, puis je lis ce que disent les chiffres.', 'Je cherche un stage de deux mois en juin et juillet 2027, côté business de l’IA ou de la cybersécurité.'],
     facts: [['Maintenant', 'Global BBA, emlyon business school, depuis septembre 2026'], ['Avant', 'EF Education First, Oxford, 2025 à 2026 : économie et affaires internationales en anglais, premier de la classe'], ['Langues', 'Français, langue maternelle. Anglais, C1'], ['Certificats', 'Google AI Professional, Google Cloud Introduction to Generative AI, Le Wagon IA générative'], ['Équipe', 'Capitaine de rugby pendant trois saisons, 2021 à 2024']] },
   contact: { ask: 'Je cherche un stage de deux mois en juin et juillet 2027, côté business de l’IA ou de la cybersécurité.', title: 'Une question sur un projet ? Écrivez-moi.', linkedin: 'Martin Bouvet sur LinkedIn', github: 'Le code sur GitHub', foot: 'Ni traceur ni cookie.' },
   projects: {
@@ -110,7 +110,7 @@ export default {
       links: [['Voir Cortex', 'https://cortex-revisions.vercel.app']],
       sections: [
         ['Le problème', ['En première année de médecine ou de droit, on passe des heures à réécrire des polycopiés, puis on révise sans plan. Les applications de cartes ne connaissent pas le cours, et les chatbots répondent avec tout, sauf avec ce que dit le professeur.']],
-        ['Le produit', ['Un PDF ou un texte devient une fiche structurée et dix questions. Les révisions reviennent après 1, 3, 7, 14 et 30 jours. Le tuteur répond à partir de ce cours et de rien d’autre.']],
+        ['Le produit', ['Une fois la vraie génération activée, un PDF ou un texte devient une fiche structurée et dix questions. Les révisions reviennent après 1, 3, 7, 14 et 30 jours. Le tuteur répond à partir de ce cours et de rien d’autre.']],
         ['Les décisions qui comptent', [['Une démo sans clé.', 'Un remplaçant du modèle permet d’essayer tout le parcours sans rien dépenser.'], ['Le modèle économique est un réglage.', 'Prix, quotas et textes se changent depuis un téléphone, pas dans le code.'], ['Le quiz est corrigé sur le serveur.', 'La bonne réponse n’arrive jamais d’avance dans le navigateur.']]],
         ['Les limites', ['Il n’y a pas encore d’utilisateur payant. La vraie génération et le paiement sont construits et désactivés. La prochaine étape est un groupe de vrais étudiants, pas une fonction de plus.']],
       ],
@@ -129,7 +129,7 @@ export default {
       facts: () => [['Rôle', 'Stratégie, produit, construction'], ['État', 'Première version en ligne'], ['Pour', 'Les francophones qui vivent avec un diabète'], ['Technique', 'JavaScript simple, stockage sur l’appareil']],
       links: [['Voir Diavie', 'https://martinbouvet2000-tech.github.io/Diabete/'], ['Essayer le journal', 'https://martinbouvet2000-tech.github.io/Diabete/app/']],
       sections: [
-        ['La thèse', ['Compter les glucides est une corvée quotidienne, et les applications les plus connues ignorent ce que pèse une demi-baguette. Un compagnon construit autour des plats français, et de la confiance, a sa place.']],
+        ['La thèse', ['Compter les glucides est une corvée quotidienne, et peu d’applications partent des portions françaises, comme la demi-baguette. Un compagnon construit autour des plats français, et de la confiance, a sa place.']],
         ['Les règles avant le code', ['Chaque fonction a d’abord été confrontée au règlement européen sur les dispositifs médicaux. Il n’y a donc ni calcul de dose, ni alerte, ni interprétation des mesures. Les données de santé restent sur l’appareil, ce qui garde aussi un coût de fonctionnement nul.']],
         ['Le produit', ['Un journal des repas, des mesures et de l’activité, avec 207 aliments français en portions de la maison. Il marche hors ligne et imprime un rapport pour le médecin. Un petit site de guides pratiques amène les lecteurs.']],
         ['Les limites', ['Six hypothèses et trois étapes de validation ont été écrites avant le lancement. Ces étapes ne sont pas encore franchies : je ne prétends donc pas que la demande est prouvée.']],
@@ -140,7 +140,7 @@ export default {
       sections: [
         ['Le problème', ['La plupart des équipes d’agents sont plates. Personne n’est responsable, et aucune règle ne dit quand une décision est trop importante pour l’agent qui la prend.']],
         ['Comment ça marche', ['Une équipe est un fichier lisible : des rôles, qui répond à qui, un niveau d’autorité. Quand la confiance d’un agent passe sous son seuil, la décision monte jusqu’à un manager assez sûr pour la porter. Chaque décision et son coût sont enregistrés.']],
-        ['Ce que le modèle local m’a appris', ['Les premières exécutions utilisaient des modèles hébergés gratuits et dépassaient 20 minutes, à cause des limites de débit. La même exécution sur un modèle local en a pris environ une. La vitesse dépendait de l’endroit où tourne le modèle, pas seulement du modèle.']],
+        ['Ce que le modèle local m’a appris', ['Les premières exécutions utilisaient des modèles hébergés gratuits et dépassaient 20 minutes, à cause des limites de débit. La même exécution sur un modèle local en a pris environ une. Le frein était la limite de débit, pas la vitesse du modèle.']],
         ['Les limites', ['Il n’a jamais tourné en production, et ses outils de fichiers et de commandes ne sont pas isolés.']],
       ],
       numbers: [['55', 'tests automatiques'], ['3', 'fournisseurs de modèles'], ['20 à 1', 'minutes par exécution, de l’offre gratuite au local']] },

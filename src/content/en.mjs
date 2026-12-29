@@ -11,9 +11,9 @@ export default {
   },
   hero: {
     title: 'I am a business student building AI agents that work for me. Ask them something.',
-    intro: ({ active, total }) => `${total} agents designed, ${active} active, one window each. Pick a question and watch who answers it, how long it takes and what it costs.`,
+    intro: ({ active, total }) => `${total} agents designed, ${active} active, one window each. And Talos, my local AI, which answers even without Wi-Fi.`,
     pick: 'Pick a question', idle: 'The lit windows are the agents switched on.',
-    note: 'A replay with example answers, not a live call. 21 s is a measured median from October 2026. The two shorter times are what those routes were designed for. The city and the films are 3D renders made for this page.',
+    note: 'A replay with example answers, not a live call. 21 s is the median of 76 exchanges, measured in October 2026 before the fix. The two shorter times are what those routes were designed for. The city and the films are 3D renders made for this page.',
     db: 'Database', desk: 'Fast desk', city: 'Founder OS as a small city of concrete at nightfall: each building is a section, each lit window an active agent.', pause: 'Pause motion', play: 'Resume motion',
     speed: 'shown 4 times faster',
     questions: [
@@ -31,7 +31,7 @@ export default {
   trip: { label: 'From the city to the chip', far: 'Distance to the chip', beats: [
     { title: 'Behind this window, a computer.', text: () => 'A film version. The real Talos, my local AI, fits on a laptop.', alt: 'A concrete study at night, with books, a screen and a glass-sided computer.' },
     { title: 'Talos thinks here, even without Wi-Fi.', text: () => 'Qwen3.5, an open model of 4 billion parameters, on my own machine.', alt: 'The computer opened, three fans ringed with amber light.' },
-    { title: 'To think further, an NVIDIA card.', text: () => 'A distilled DeepSeek R1 runs on a rented T4 that I switch on by hand. The card drawn here is generic.', alt: 'A graphics card in an exploded view: cover, copper heatsink, circuit board and chip.' },
+    { title: 'To go further, a rented card.', text: () => 'A distilled DeepSeek R1 runs on an NVIDIA T4 that I switch on by hand. The card drawn here is generic.', alt: 'A graphics card in an exploded view: cover, copper heatsink, circuit board and chip.' },
     { title: 'Up close, a chip looks like a city. Mine is full of agents.', text: ({ active, total }) => `Founder OS: ${total} agents designed, ${active} active.`, alt: 'The surface of the chip from very close, like a city at night with streets of light.' },
   ] },
   films: {
@@ -44,7 +44,7 @@ export default {
   featured: {
     title: 'Three systems, one idea',
     intro: 'The machine does the work, I check it with measurements, and I make the decisions.',
-    'founder-os': { title: 'The slow part was a lock, not the model', text: 'I measured 76 real exchanges before changing anything. The model answered in reasonable time. Requests were waiting in line behind a lock shared by every agent. So I split the lock, then built three routes so that easy questions never reach the expensive one.',
+    'founder-os': { title: 'The slow part was a lock, not the model', text: 'I measured 76 real exchanges before changing anything. The model answered in reasonable time. Requests were waiting in line behind a lock shared by every agent. So I split the lock, then built three routes so that easy questions usually avoid the expensive one.',
       chart: 'Time to answer before the fix, 76 exchanges', rows: [['Half of the answers', 21], ['Three quarters', 55], ['Nine out of ten', 103]], target: 'Target for nine out of ten: 45 s' },
     voice: { title: 'Talking to it, no screen', text: 'A Siri shortcut sends my question over a private network to the Founder OS agents. The answer is rewritten to be heard, then Siri says it.',
       talk: [['it', 'Listening.'], ['me', 'What is due tomorrow?'], ['it', 'Nothing tomorrow. The marketing case is due Thursday.']], caption: 'Example exchange. The aim set before the first line of code: a simple question answered aloud in under 10 seconds.' },
@@ -66,7 +66,7 @@ export default {
   ] },
   where: { title: 'What runs where', text: 'I would rather say this plainly than let the word “AI” do the talking.',
     local: ['On my own computer', ['The scheduler, the mailboxes and the database', 'Routing: deciding which question needs a model at all', 'Talos, with Qwen3.5, an open model of 4 billion parameters', 'Speech to text, with Whisper', 'Search across the notes']],
-    cloud: ['In the cloud', ['The reasoning of the Founder OS agents, with Claude in three sizes: small to sort, medium to manage, large to make and review', 'Talos’s heavier reasoning, on a rented NVIDIA T4 that I switch on by hand']],
+    cloud: ['In the cloud', ['The reasoning of the Founder OS agents, with Claude in three sizes: small to sort, medium to manage, large to make and review', 'Talos’s heavier reasoning, on a rented NVIDIA T4 that I switch on by hand', 'Nightshift’s overnight work, with Claude']],
     nextTitle: 'What I want to find out next', next: 'Which of those tiers Talos’s local models could take over, starting with the fast desk: short questions, no tools, a clear fallback when it is unsure. In an earlier project, moving agents from rate-limited free models to a local one cut a run from over 20 minutes to about one.' },
   about: { title: 'About', text: ['I study business. Since February 2026, I also build AI systems.', 'I am in the first year of the Global BBA at emlyon, in Lyon. I design the architecture, write the specifications and build with Claude Code. I decide what gets built, how it can fail and how we will know, and I read what the numbers say afterwards.', 'I am looking for a two-month internship in June and July 2027, on the business side of AI or cybersecurity.'],
     facts: [['Now', 'Global BBA, emlyon business school, since September 2026'], ['Before', 'EF Education First, Oxford, 2025 to 2026: economics and global affairs in English, first in class'], ['Languages', 'French, native. English, C1'], ['Certificates', 'Google AI Professional, Google Cloud Introduction to Generative AI, Le Wagon Generative AI'], ['Team', 'Rugby captain for three seasons, 2021 to 2024']] },
@@ -110,7 +110,7 @@ export default {
       links: [['Visit Cortex', 'https://cortex-revisions.vercel.app']],
       sections: [
         ['The problem', ['First-year students in medicine and law spend hours rewriting handouts, then revise without a plan. Flashcard apps do not know their course, and general chatbots answer from everywhere except their lecturer’s material.']],
-        ['The product', ['A PDF or a text becomes a structured sheet and ten questions. Reviews come back after 1, 3, 7, 14 and 30 days. The tutor answers from that course and nothing else.']],
+        ['The product', ['Once real generation is switched on, a PDF or a text becomes a structured sheet and ten questions. Reviews come back after 1, 3, 7, 14 and 30 days. The tutor answers from that course and nothing else.']],
         ['Decisions that mattered', [['A demo without a key.', 'A stand-in for the model lets anyone try the full journey at no cost.'], ['The business model is a setting.', 'Price, quotas and texts are edited from a phone, not in code.'], ['Quizzes are graded on the server.', 'The answer never reaches the browser first.']]],
         ['Honest limits', ['There are no paying users yet. Real generation and payments are built and switched off. The next step is a group of real students, not another feature.']],
       ],
@@ -129,7 +129,7 @@ export default {
       facts: () => [['Role', 'Strategy, product, build'], ['Status', 'First version live'], ['For', 'French-speaking people with diabetes'], ['Built with', 'Plain JavaScript, stored on the device']],
       links: [['Visit Diavie', 'https://martinbouvet2000-tech.github.io/Diabete/'], ['Try the journal', 'https://martinbouvet2000-tech.github.io/Diabete/app/']],
       sections: [
-        ['The thesis', ['Counting carbohydrates is a daily chore, and leading apps do not know what half a baguette weighs. A companion built around French food, and around trust, has room to exist.']],
+        ['The thesis', ['Counting carbohydrates is a daily chore, and few apps start from French portions, such as half a baguette. A companion built around French food, and around trust, has room to exist.']],
         ['Rules before code', ['Each feature was checked against the European medical device regulation first. So there is no dose calculator, no alert and no interpretation of readings. Health data stays on the device, which also keeps the running cost at zero.']],
         ['The product', ['A journal for meals, readings and activity, with 207 French foods in household portions. It works offline and prints a report for a doctor. A small site of practical guides brings readers in.']],
         ['Honest limits', ['Six hypotheses and three gates were written before launch. The gates have not been passed yet, so I do not claim that demand is proven.']],
@@ -140,7 +140,7 @@ export default {
       sections: [
         ['The problem', ['Most agent teams are flat. Nobody is accountable, and there is no rule for when a decision is too important for the agent making it.']],
         ['How it works', ['A team is a readable file: roles, who reports to whom, a level of authority. When an agent’s confidence falls below its threshold, the decision climbs until a manager is confident enough to own it. Every decision and its cost is recorded.']],
-        ['What the local model taught me', ['The first runs used free hosted models and took over 20 minutes because of rate limits. The same run on a local model took about one. Speed was a question of where the model runs, not only of which model it is.']],
+        ['What the local model taught me', ['The first runs used free hosted models and took over 20 minutes because of rate limits. The same run on a local model took about one. The bottleneck was the rate limit, not the model’s speed.']],
         ['Honest limits', ['It has never run in production, and its file and command tools are not isolated.']],
       ],
       numbers: [['55', 'automated tests'], ['3', 'model providers'], ['20 to 1', 'minutes per run, hosted free tier to local']] },

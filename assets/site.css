@@ -39,12 +39,12 @@ main :focus-visible{outline-color:#b86f00}
 .hero>.wrap{position:static;width:100%;display:grid;grid-template-columns:minmax(300px,29%) 1fr minmax(300px,30%);grid-template-rows:1fr auto;gap:22px;padding-block:clamp(20px,4.5vh,56px) clamp(40px,6vh,72px)}
 .hero>.wrap>*{position:relative;z-index:2}.hero>.wrap>.name{position:absolute}
 .say{grid-column:1;align-self:end}
-.name{position:absolute;left:0;right:0;top:clamp(60px,13.5vh,165px);width:max-content;margin:auto;padding:0 .06em;font-size:min(13.1vw,25vh);line-height:.98;font-weight:800;font-stretch:125%;letter-spacing:-.045em;white-space:nowrap;pointer-events:none;color:#fffbf5}
+.name{position:absolute;left:0;right:0;top:clamp(56px,11vh,140px);width:max-content;margin:auto;padding:0 .06em;font-size:min(13.1vw,25vh);line-height:.98;font-weight:800;font-stretch:125%;letter-spacing:-.045em;white-space:nowrap;pointer-events:none;color:#fffbf5}
 .live .name{color:#0000}
 .lede{font-size:clamp(23px,2.05vw,38px);font-weight:650;font-stretch:112%;line-height:1.16;letter-spacing:-.015em;text-wrap:balance}
 .hero>.wrap,.home .top .wrap{max-width:1720px}
 .nb{white-space:nowrap}
-.hero .intro{color:#dbe2f7;max-width:31em;margin-top:14px;font-size:clamp(16px,1.15vw,18px);line-height:1.5}
+.hero .intro{text-wrap:balance;color:#dbe2f7;max-width:31em;margin-top:14px;font-size:clamp(16px,1.15vw,18px);line-height:1.5}
 .ask{grid-column:1;align-self:end;display:grid;gap:8px}
 .ask button{font:inherit;font-weight:550;text-align:left;color:#fff;background:#0f1c49e6;border:0;border-radius:4px 20px 20px 20px;padding:12px 20px;min-height:50px;cursor:pointer;transition:background .15s,transform .15s}
 .ask button:hover{background:#22367c}
@@ -213,7 +213,7 @@ footer .wrap{position:relative;width:100%;display:flex;flex-direction:column;pad
 .night{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 100%}
 .seek{margin-top:26px;max-width:21em;font-size:clamp(18px,1.6vw,25px);line-height:1.4;color:#d3dcf6}
 footer .small{margin-top:auto;padding-top:60px;max-width:27em;font-size:14px}
-footer h2{font-size:clamp(38px,5.7vw,108px);font-weight:750;letter-spacing:-.04em;line-height:.96;max-width:8.4em}
+footer h2{font-size:clamp(38px,5.7vw,108px);font-weight:750;letter-spacing:-.04em;line-height:1.06;max-width:8.4em}
 .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .btn{display:inline-block;background:var(--lamp);color:var(--ink);font-weight:650;text-decoration:none;padding:13px 24px;border-radius:4px 20px 20px 20px}
 .btn:hover{background:#ffc655}
