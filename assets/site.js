@@ -34,7 +34,7 @@
   if (trip && !calm) {
     const width = matchMedia('(max-width: 860px)');
     const narrow = width.matches;
-    width.addEventListener('change', () => location.reload()); // phone and desktop use different films and views
+    width.addEventListener('change', () => setTimeout(() => { if (width.matches !== narrow && !matchMedia('print').matches) location.reload(); }, 400)); // phone and desktop use different films and views
     const screen = trip.querySelector('.screen');
     const beats = [...trip.querySelectorAll('.beat')];
     const far = $('far');
