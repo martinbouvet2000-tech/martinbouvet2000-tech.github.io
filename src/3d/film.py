@@ -3,7 +3,7 @@ import sys, os, glob, subprocess, shutil
 from PIL import Image
 OUT='../../assets/film/'
 n=sys.argv[1]
-C={'founder-os':('f_marbles',(1280,800),24,150),'talos':('f_talos',(1280,800),24,74),'nightshift':('f_nights',(1440,900),24,-1),'cortex':('f_cortex',(1200,800),12,0),'nous-deux':('f_awy',(800,1040),12,0),'diavie':('f_diavie',(1200,800),12,0)}
+C={'founder-os':('f_marbles',(1280,800),24,150),'voice':('f_talos',(1280,800),24,74),'nightshift':('f_nights',(1440,900),24,-1),'cortex':('f_cortex',(1200,800),12,0),'nous-deux':('f_awy',(800,1040),12,0),'diavie':('f_diavie',(1200,800),12,0)}
 d,size,fps,rep=C[n]; F=sorted(glob.glob(d+'/*.png')); t='enc_'+n; os.makedirs(t,exist_ok=True)
 I=[Image.open(f).convert('RGB').resize(size,Image.LANCZOS) for f in F]; vf=[]
 if n=='nightshift':

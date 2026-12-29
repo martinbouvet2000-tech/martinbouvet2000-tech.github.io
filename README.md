@@ -40,9 +40,16 @@ Everything is modelled in Python with Blender 5.3 (`pip install bpy numpy pillow
 ```bash
 python passes.py d 100 56   # the city, wide view (m: phone view): day, dusk, and one render per lit section
 python pos.py               # where each building is on screen, for the name tags (src/content/scene.json)
+python mask.py d            # what stands in front of the giant name
 python pack.py d            # compresses the passes into assets/scene/
 python marbles.py 100 26 all && python film.py founder-os   # one film; also talos.py, nights.py, prod.py
+python shot.py 100 20 all   # the scroll film: 300 frames, one camera from the city to the chip (about four hours on 4 cores)
+python shot_dist.py && python shot_film.py   # the distance counter, then the three encodes and the stills
+python towers.py 100 56 d off,on   # three models to scale, one window per billion parameters (then `m` for phones); save as assets/scene/scale-{d,m}-{off,on}.webp
+python night.py 100 64   # the city at night behind the contact section; save as assets/scene/night.webp
 ```
+
+`talos.py` renders the phone film of the voice section (`python film.py voice`). The scroll film stands for Talos: `pc.py` models the machine, `shot.py` places it in the tower and moves the camera. The film has a key frame every six images so that scrolling can jump anywhere in it. If the camera changes, run `shot_dist.py` again. `name.js` (Playwright) draws the name as a texture; save its output as `assets/scene/{d,m}-name.webp`.
 
 The browser adds the light passes together, in linear light, so each section can be lit on its own. If an agent is switched on or off, change the matching line in `city.py`, render the section again and pack. The windows and `src/content/company.mjs` must agree.
 

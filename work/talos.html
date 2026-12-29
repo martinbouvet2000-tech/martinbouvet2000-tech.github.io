@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#1d2f6f">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=f72aa24a">
+<link rel="stylesheet" href="../assets/site.css?v=74c768e7">
 </head>
 <body class="case">
 <a class="skip" href="#main">Skip to content</a>
@@ -34,23 +34,23 @@
   </nav>
 </div></header>
 <main id="main">
-<header class="chead"><div class="wrap"><h1>Talos</h1><p class="line">My local AI: an open model on my laptop that answers even without Wi-Fi.</p></div><div class="wrap opening"><div class="film talos"><video width="1280" height="800" muted playsinline preload="none" poster="../assets/film/talos.webp?v=360420d3" data-first="../assets/film/talos-0.webp?v=804465d7" aria-label="A phone on a desk at night, listening and then answering, with the city in the window."><source src="../assets/film/talos.mp4?v=55163ca5" type="video/mp4"></video></div></div></header>
+<header class="chead"><div class="wrap"><h1>Talos</h1><p class="line">My local AI: an open model on my laptop that answers even without Wi-Fi.</p></div><div class="wrap opening"><div class="film talos"><video width="1600" height="900" muted playsinline preload="none" poster="../assets/film/talos.webp?v=524f6d6a" data-first="../assets/film/talos-0.webp?v=f40ad23d" aria-label="A glass-sided computer on a desk, then its graphics card opening up and the chip seen from close."><source src="../assets/film/talos.mp4?v=813b37de" type="video/mp4"></video></div></div></header>
 <div class="wrap cbody">
-  <dl class="facts" aria-label="Facts"><div><dt>Role</dt><dd>Design and build</dd></div><div><dt>Status</dt><dd>In use and in development, private code</dd></div><div><dt>Runs on</dt><dd>My laptop, and a rented NVIDIA T4 when needed</dd></div><div><dt>Built with</dt><dd>Qwen3.5, DeepSeek R1, llama.cpp, Ollama</dd></div></dl>
-  <div class="visual"><figure class="fig talk"><p class="me">Hey Siri, call Talos.</p><p class="it">Listening.</p><p class="me">What is due tomorrow?</p><p class="it">Nothing tomorrow. The marketing case is due Thursday.</p><figcaption>Example exchange with the shortcut. The aim set before the first line of code: a simple question answered aloud in under 10 seconds.</figcaption></figure></div>
+  <dl class="facts" aria-label="Facts"><div><dt>Role</dt><dd>Design and build</dd></div><div><dt>Status</dt><dd>In use and in development, private code</dd></div><div><dt>Runs on</dt><dd>My laptop, and a rented NVIDIA T4 when needed</dd></div><div><dt>Built with</dt><dd>Qwen3.5, distilled DeepSeek R1, llama.cpp, Ollama</dd></div></dl>
+  <div class="visual talos"><div class="scale"><div class="over"><p class="key">One window is one billion parameters.</p></div><div class="pics"><picture class="unlit"><source media="(max-width:860px)" srcset="../assets/scene/scale-m-off.webp?v=cd5b68ac" width="1200" height="1200"><img src="../assets/scene/scale-d-off.webp?v=366b8124" width="1920" height="1080" loading="lazy" alt="Three buildings at dusk. A small one with 4 lit windows, a tower with 14 dark windows, and a frame with 12 openings still being built under a giant 3D printer."></picture><picture class="lit"><source media="(max-width:860px)" srcset="../assets/scene/scale-m-on.webp?v=c56b2977" width="1200" height="1200"><img src="../assets/scene/scale-d-on.webp?v=7753fcc9" width="1920" height="1080" loading="lazy" alt=""></picture></div><ol class="towers"><li><b>4 billion</b><span>Qwen3.5, on my laptop. Answers even without Wi-Fi.</span></li><li><b>14 billion</b><span>Distilled DeepSeek R1, on a rented NVIDIA T4.</span><button type="button" class="switch" aria-pressed="false" data-on="Switch the card on" data-off="Switch the card off" hidden>Switch the card on</button></li><li><b>12 billion</b><span>My home lab, in a rack I am 3D printing. This is the goal, and it is under construction.</span></li></ol></div></div>
   <section><h2>The problem</h2><div><p>A cloud AI stops when the connection does, and every question leaves the machine. I wanted mine at home, on my own hardware, for my personal and professional projects.</p></div></section>
-  <section><h2>The models</h2><div><p>Locally, Qwen3.5 (4 billion parameters) runs with llama.cpp on my laptop. A router picks between a direct answer and longer reasoning. I checked it with the Wi-Fi off: no external connection.</p><p>To go further, I switch on DeepSeek R1 (14 billion parameters) by hand, on an NVIDIA T4 rented in the cloud. It is never automatic, and I never send it a document.</p></div></section>
+  <section><h2>The models</h2><div><p>Locally, Qwen3.5 (4 billion parameters) runs with llama.cpp on my laptop. A router picks between a direct answer and longer reasoning. I tested it with the Wi-Fi off: it answers.</p><p>To go further, I switch on a distilled version of DeepSeek R1 (14 billion parameters) by hand, on an NVIDIA T4 rented in the cloud. It is never automatic, and I never send it a document.</p></div></section>
   <section><h2>The hardware to come</h2><div><p>I am building a home lab with my own hands, in a rack I 3D print at the emlyon Makers’ Lab. It is under construction, and I want it to run models of up to 12 billion parameters.</p></div></section>
-  <section><h2>A shortcut of the same name</h2><div><p>“Call Talos” is also an iPhone shortcut, and it is a different door: it gives a voice to the Founder OS agents, which reason with Claude in the cloud. It takes dictation and sends the text over a private network to a small server on my computer. The server accepts nothing from the public internet.</p><p>The question then goes to the agents, like a typed one. The answer is rewritten to be heard, not read, and Siri speaks it.</p></div></section>
-  <section><h2>Decisions behind the shortcut</h2><div><ul class="dec"><li><b>A limit before the code.</b> A simple question must be answered aloud in under 10 seconds. That goal chose the architecture.</li><li><b>Never leave silence.</b> After 25 seconds the shortcut says it will answer on Telegram, and does.</li><li><b>A voice door is still a door.</b> A secret code is checked, and five wrong attempts lock it for 15 minutes.</li><li><b>Short memory.</b> The last three exchanges stay in memory for ten minutes, never on disk.</li></ul></div></section>
+  <section><h2>Not to be confused</h2><div><p>My Siri shortcut is called “Call Talos”, but it opens a different door: the Founder OS agents, which reason with Claude in the cloud. The Talos on this page answers on my computer, except when I switch on the rented card myself.</p></div></section>
   <section><h2>Honest limits</h2><div><p>A small model gets more wrong than a large one. Of my 17 test tasks, it passes 13 with direct answers, and 15 when it takes time to reason, about seven times slower. DeepSeek R1 needs a connection.</p></div></section>
-  <dl class="numbers"><div><dt>20</dt><dd>tokens per second or so, locally, laptop plugged in</dd></div><div><dt>15 of 17</dt><dd>test tasks passed with reasoning</dd></div><div><dt>0</dt><dd>external connections, measured with Wi-Fi off</dd></div></dl>
+  <dl class="numbers"><div><dt>20</dt><dd>tokens per second or so, locally, laptop plugged in</dd></div><div><dt>15 of 17</dt><dd>test tasks passed with reasoning</dd></div><div><dt>0</dt><dd>connections needed to answer, tested with Wi-Fi off</dd></div></dl>
   <nav class="pn"><a href="../#work">All projects</a><a class="nx" href="nightshift.html"><span>Next project</span><u>Nightshift</u></a></nav>
 </div>
-<script src="../assets/site.js?v=3b75821e" defer></script>
+<script src="../assets/site.js?v=e056266b" defer></script>
 </main>
-<footer id="contact"><div class="wrap">
-  <h2>If one of these made you curious, let’s talk.</h2>
+<footer id="contact"><img class="night" src="../assets/scene/night.webp?v=00b4e0b8" width="1920" height="1080" alt="" loading="lazy"><div class="wrap">
+  <h2>A question about a project? Write to me.</h2>
+  <p class="seek">I am looking for a two-month internship in June and July 2027, on the business side of AI or cybersecurity.</p>
   <p class="links"><a class="btn" href="https://www.linkedin.com/in/martin-bouvet-2465973aa">Martin Bouvet on LinkedIn</a><a class="btn quiet" href="https://github.com/martinbouvet2000-tech">Code on GitHub</a></p>
   <p class="small">No tracker, no cookies. Last updated December 2026.</p>
 </div></footer>

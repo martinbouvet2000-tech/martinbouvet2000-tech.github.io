@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#1d2f6f">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=f72aa24a">
+<link rel="stylesheet" href="../assets/site.css?v=74c768e7">
 </head>
 <body class="case">
 <a class="skip" href="#main">Skip to content</a>
@@ -37,19 +37,22 @@
 <header class="chead"><div class="wrap"><h1>Founder OS</h1><p class="line">A company of AI agents with a chain of command, budgets, and nothing sent without my approval.</p></div><div class="wrap opening"><div class="film founder-os"><video width="1280" height="800" muted playsinline preload="none" poster="../assets/film/founder-os.webp?v=c2639846" data-first="../assets/film/founder-os-0.webp?v=4544c3ef" aria-label="Steel balls wait behind a single gate in a concrete tray, then three gates open and they flow."><source src="../assets/film/founder-os.mp4?v=c6cbb143" type="video/mp4"></video></div></div></header>
 <div class="wrap cbody">
   <dl class="facts" aria-label="Facts"><div><dt>Role</dt><dd>Architecture, specification, build</dd></div><div><dt>Status</dt><dd>Personal system, private code</dd></div><div><dt>Agents</dt><dd>44 designed, 17 active</dd></div><div><dt>Built with</dt><dd>Node.js without dependencies, SQLite, Claude</dd></div></dl>
-  <div class="visual"><figure class="fig bars"><figcaption>Time to answer before the fix, 76 exchanges</figcaption><div class="bar"><span>Half of the answers</span><b style="--v:21"><em>21 s</em></b></div><div class="bar"><span>Three quarters</span><b style="--v:55"><em>55 s</em></b></div><div class="bar"><span>Nine out of ten</span><b style="--v:103"><em>103 s</em></b></div><p class="target">Target for nine out of ten: 45 s</p></figure></div>
+  <div class="visual founder-os"><figure class="fig bars"><figcaption>Time to answer before the fix, 76 exchanges</figcaption><div class="bar"><span>Half of the answers</span><b style="--v:21"><em>21 s</em></b></div><div class="bar"><span>Three quarters</span><b style="--v:55"><em>55 s</em></b></div><div class="bar"><span>Nine out of ten</span><b style="--v:103"><em>103 s</em></b></div><p class="target">Target for nine out of ten: 45 s</p></figure></div>
   <section><h2>The problem</h2><div><p>One assistant with every tool and every document becomes slow, expensive and hard to trust. You cannot tell what it knows, what it spent or why it acted.</p><p>Companies solved this long ago: small jobs, clear managers, budgets, and a signature before anything leaves the building.</p></div></section>
   <section><h2>How it works</h2><div><p>A chief receives my messages and delegates to nine section leads. An agent only writes to its lead or to its own team, through mailboxes stored in a database. A separate doctor watches for agents that keep failing and reports to me directly, because the patient may be the chief.</p><p>A scheduler wakes each agent when there is work. It resumes its own session. When a session becomes too costly to resume, the agent writes a handover note and starts fresh.</p></div></section>
   <section><h2>Decisions that mattered</h2><div><ul class="dec"><li><b>Three model sizes.</b> Small models sort, medium ones manage, large ones make and review.</li><li><b>The code decides first.</b> Permissions, budgets and routing are plain code, never a sentence in a prompt.</li><li><b>Maker and critic are separate.</b> The agent that grades a document never makes one.</li><li><b>I sign.</b> Emails and documents wait for my approval on Telegram.</li></ul></div></section>
   <section><h2>Making it faster</h2><div><p>Half of the answers took more than 21 seconds and one in ten took more than 103. Measuring showed the wait came from a lock shared by all agents. Each agent now has its own lock, and questions take one of three routes: the database with no model, a fast desk with one short call, or the chief.</p><p>The design targets are under 1 second, about 6 seconds, and 15 to 30 seconds. I have not published the after figures yet, so read them as targets.</p></div></section>
+  <section><h2>Calling it by voice</h2><div><p>An iPhone shortcut takes dictation and sends the text over a private network to a small server on my computer. The server accepts nothing from the public internet.</p><p>The question then goes to the agents, like a typed one. The answer is rewritten to be heard, not read, and Siri speaks it.</p></div></section>
+  <section><h2>Decisions behind the voice</h2><div><ul class="dec"><li><b>A limit before the code.</b> A simple question must be answered aloud in under 10 seconds. That goal chose the architecture.</li><li><b>Never leave silence.</b> After 25 seconds the shortcut says it will answer on Telegram, and does.</li><li><b>A voice door is still a door.</b> A secret code is checked, and five wrong attempts lock it for 15 minutes.</li><li><b>Short memory.</b> The last three exchanges stay in memory for ten minutes, never on disk.</li></ul></div></section>
   <section><h2>Honest limits</h2><div><p>It serves one user, me. More than half of the agents are designed but switched off, because an agent should earn its cost before it runs. The reasoning happens in the cloud.</p></div></section>
   <dl class="numbers"><div><dt>46,900</dt><dd>lines of JavaScript, tests included</dd></div><div><dt>115</dt><dd>test files</dd></div><div><dt>0</dt><dd>npm dependencies</dd></div></dl>
   <nav class="pn"><a href="../#work">All projects</a><a class="nx" href="talos.html"><span>Next project</span><u>Talos</u></a></nav>
 </div>
-<script src="../assets/site.js?v=3b75821e" defer></script>
+<script src="../assets/site.js?v=e056266b" defer></script>
 </main>
-<footer id="contact"><div class="wrap">
-  <h2>If one of these made you curious, let’s talk.</h2>
+<footer id="contact"><img class="night" src="../assets/scene/night.webp?v=00b4e0b8" width="1920" height="1080" alt="" loading="lazy"><div class="wrap">
+  <h2>A question about a project? Write to me.</h2>
+  <p class="seek">I am looking for a two-month internship in June and July 2027, on the business side of AI or cybersecurity.</p>
   <p class="links"><a class="btn" href="https://www.linkedin.com/in/martin-bouvet-2465973aa">Martin Bouvet on LinkedIn</a><a class="btn quiet" href="https://github.com/martinbouvet2000-tech">Code on GitHub</a></p>
   <p class="small">No tracker, no cookies. Last updated December 2026.</p>
 </div></footer>
