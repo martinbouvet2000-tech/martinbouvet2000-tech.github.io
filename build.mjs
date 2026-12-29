@@ -19,6 +19,10 @@ const REDIRECTS = { 'work/ai-os.html': 'nightshift.html' };
 const esc = (s) => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const version = (f) => createHash('sha1').update(readFileSync(join(ROOT, f))).digest('hex').slice(0, 8);
 const counts = { total, active };
+const hashed = (f) => `${f}?v=${version(f)}`;
+// Rendered scenes. Label positions come from the 3D camera, see src/3d.
+const views = JSON.parse(readFileSync(join(ROOT, 'src/content/scene.json'), 'utf8'));
+const FILMS = { 'founder-os': [1280, 800], talos: [1280, 800], nightshift: [1440, 900], cortex: [1200, 800], 'nous-deux': [800, 1040], diavie: [1200, 800] };
 const other = { en: fr, fr: en };
 
 function page(t, { path, title, description, body, cls = '' }) {
@@ -42,7 +46,7 @@ function page(t, { path, title, description, body, cls = '' }) {
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url(t)}">
-<meta property="og:image" content="${SITE}assets/og-${t.lang}.png">
+<meta property="og:image" content="${SITE}assets/og-${t.lang}.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -75,24 +79,24 @@ ${body(up)}
 `;
 }
 
-function city(t) {
-  const label = (s) => `<span class="name">${esc(s)}</span>`;
-  const building = (s) => `<div class="b" data-id="${s.id}" style="--cols:${s.cols}"><div class="face">${[...s.agents].map((a) => `<i${a === '1' ? ' class="on"' : ''}></i>`).join('')}</div>${label(s[t.lang])}</div>`;
-  const service = (id, name) => `<div class="b service" data-id="${id}" style="--cols:2"><div class="face"><i class="door"></i></div>${label(name)}</div>`;
-  return `<div class="city" id="city" role="img" aria-label="${esc(t.hero.city)}">${service('db', t.hero.db)}${service('desk', t.hero.desk)}${sections.map(building).join('')}</div>`;
+function film(id, t, up, extra = '') {
+  const [w, h] = FILMS[id];
+  const src = (ext) => `${up}${hashed(`assets/film/${id}.${ext}`)}`;
+  return `<div class="film ${id}"><video width="${w}" height="${h}" muted playsinline preload="none" poster="${src('webp')}"${existsSync(join(ROOT, `assets/film/${id}-0.webp`)) ? ` data-first="${up}${hashed(`assets/film/${id}-0.webp`)}"` : ''} aria-label="${esc(t.films[id])}"><source src="${src('mp4')}" type="video/mp4"></video>${extra}</div>`;
 }
-
-// Distant roofline behind the city, drawn once from a fixed list of heights.
-const far = (() => {
-  const h = [34, 62, 48, 90, 90, 40, 74, 118, 56, 82, 46, 100, 66, 36, 86, 128, 128, 58, 44, 96, 70, 52, 110, 78, 38, 64, 92, 50, 72, 42];
-  const d = h.map((y, i) => `${i ? 'V' : 'M0 '}${140 - y}H${(i + 1) * 48}`).join('');
-  return `<svg class="far" viewBox="0 0 1440 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="${d}V140H0z"/></svg>`;
-})();
+const talk = (f) => `<div class="bubbles">${f.talk.map(([w, x]) => `<p class="${w}">${esc(x)}</p>`).join('')}</div>`;
 
 const figs = {
   'founder-os': (f) => `<figure class="fig bars"><figcaption>${esc(f.chart)}</figcaption>${f.rows.map(([l, v]) => `<div class="bar"><span>${esc(l)}</span><b style="--v:${v}"><em>${v} s</em></b></div>`).join('')}<p class="target">${esc(f.target)}</p></figure>`,
   talos: (f) => `<figure class="fig talk">${f.talk.map(([w, x]) => `<p class="${w}">${esc(x)}</p>`).join('')}<figcaption>${esc(f.caption)}</figcaption></figure>`,
   nightshift: (f) => `<figure class="fig nights"><div class="grid" aria-hidden="true">${f.legend.map(([, n], k) => `<i class="n${k}"></i>`.repeat(n)).join('')}</div><ul>${f.legend.map(([l, n], k) => `<li><i class="n${k}"></i><b>${n}</b> ${esc(l)}</li>`).join('')}</ul><figcaption>${esc(f.caption)}</figcaption></figure>`,
+};
+
+// On the home page each system is a film, with its numbers in plain text next to it.
+const under = {
+  'founder-os': (f) => `<dl class="trio"><dt>${esc(f.chart)}</dt>${f.rows.map(([l, v]) => `<dd><b>${v} s</b> ${esc(l)}</dd>`).join('')}</dl>`,
+  talos: (f) => `<p class="cap">${esc(f.caption)}</p>`,
+  nightshift: (f) => `<dl class="trio"><dt>${esc(f.caption)}</dt>${f.legend.map(([l, n]) => `<dd><b>${n}</b> ${esc(l)}</dd>`).join('')}</dl>`,
 };
 
 function shot(p, up, lazy = true) {
@@ -105,28 +109,28 @@ function home(t) {
     const h = t.hero;
     const p = t.projects;
     const link = (href) => (href.startsWith('http') ? href : href.startsWith('work/') ? href : up + href);
-    const product = (id) => `<a class="product ${id}" href="work/${id}.html"><div class="frame">${shot(p[id], up)}</div><h3>${esc(p[id].name)}</h3><p>${esc(p[id].line)}</p></a>`;
-    return `<section class="hero">
+    const product = (id) => `<a class="product ${id}" href="work/${id}.html">${film(id, t, up)}<h3>${esc(p[id].name)}</h3><p>${esc(p[id].line)}</p></a>`;
+    const scene = (k) => `${up}${hashed(`assets/scene/${k}.webp`)}`;
+    return `<section class="hero" id="stage">
+  <div class="view" id="view"><picture><source media="(max-width:860px)" srcset="${scene('m')}" width="${views.m.w}" height="${views.m.h}"><img src="${scene('d')}" width="${views.d.w}" height="${views.d.h}" alt="${esc(h.city)}" fetchpriority="high"></picture>
+  <canvas id="scene" aria-hidden="true"></canvas></div>
   <div class="wrap">
-    <h1>${esc(h.title).replace(/\S+-\S+/g, '<span class="nb">$&</span>')}</h1>
-    <p class="intro">${esc(h.intro(counts))}</p>
-  </div>
-  <div class="wrap deskw">
-    <div class="desk">
-      <div class="ask" role="group" aria-label="${esc(h.pick)}">${h.questions.map((q, i) => `<button type="button" data-q="${i}" aria-pressed="false">${esc(q.q)}</button>`).join('')}</div>
-      <div class="out" id="out">
-        <p class="idle">${esc(h.idle)}</p>
-        <div class="run" hidden><p class="clock"><b id="clock">0.0</b> s <span id="speed"></span></p><div><p class="route" id="route"></p><p class="step" id="step"></p></div></div>
-        <div class="ans" id="ans" aria-live="polite"></div>
-      </div>
+    <div class="say"><h1>${esc(h.title).replace(/\S+-\S+/g, '<span class="nb">$&</span>')}</h1>
+    <p class="intro">${esc(h.intro(counts))}</p></div>
+    <div class="ask" role="group" aria-label="${esc(h.pick)}">${h.questions.map((q, i) => `<button type="button" data-q="${i}" aria-pressed="false">${esc(q.q)}</button>`).join('')}</div>
+    <div class="out">
+      <p class="idle">${esc(h.idle)}</p>
+      <div class="run" hidden><p class="clock"><b id="clock">0.0</b> s <span id="speed"></span></p><div><p class="route" id="route"></p><p class="step" id="step"></p></div></div>
+      <div class="ans" id="ans" aria-live="polite"></div>
     </div>
   </div>
-  <div class="cityw">${far}<div class="wrap">${city(t)}</div></div>
+  <button type="button" class="pause" id="pause" hidden>${esc(h.pause)}</button>
 </section>
+<div class="dusk">
 <p class="note wrap">${esc(h.note)}</p>
 <section class="wrap featured" id="work">
   <div class="lead"><h2>${esc(t.featured.title)}</h2><p>${esc(t.featured.intro)}</p></div>
-  ${['founder-os', 'talos', 'nightshift'].map((id) => `<article class="feat ${id}"><div class="txt"><p class="what">${esc(p[id].name)}</p><h3>${esc(t.featured[id].title)}</h3><p>${esc(t.featured[id].text)}</p><p><a class="more" href="work/${id}.html">${esc(t.ui.read)}<span class="vh">: ${esc(p[id].name)}</span></a></p></div>${figs[id](t.featured[id])}</article>`).join('\n  ')}
+  ${['founder-os', 'talos', 'nightshift'].map((id) => `<article class="feat ${id}">${film(id, t, up, id === 'talos' ? talk(t.featured.talos) : '')}<div class="txt"><p class="what">${esc(p[id].name)}</p><h3>${esc(t.featured[id].title)}</h3><p>${esc(t.featured[id].text)}</p><p><a class="more" href="work/${id}.html">${esc(t.ui.read)}<span class="vh">: ${esc(p[id].name)}</span></a></p>${under[id](t.featured[id])}</div></article>`).join('\n  ')}
 </section>
 <section class="wrap products">
   <div class="lead"><h2>${esc(t.products.title)}</h2><p>${esc(t.products.intro)}</p></div>
@@ -134,6 +138,7 @@ function home(t) {
   <h3 class="alsoh">${esc(t.also.title)}</h3>
   <ul class="also">${t.also.items.map((x) => `<li><a href="${link(x.href)}">${esc(x.name)}</a><span>${esc(x.text)}</span></li>`).join('')}</ul>
 </section>
+</div>
 <section class="where"><div class="wrap">
   <div class="lead"><h2>${esc(t.where.title)}</h2><p>${esc(t.where.text)}</p></div>
   <div class="split">${[t.where.local, t.where.cloud].map(([a, b]) => `<div><h3>${esc(a)}</h3><ul>${b.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}<div class="nextq"><h3>${esc(t.where.nextTitle)}</h3><p>${esc(t.where.next)}</p></div></div>
@@ -143,7 +148,7 @@ function home(t) {
   <div>${t.about.text.map((x) => `<p>${esc(x)}</p>`).join('')}</div>
   <dl>${t.about.facts.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
 </section>
-<script type="application/json" id="data">${JSON.stringify({ speed: h.speed, questions: h.questions, lang: t.lang }).replaceAll('<', '\\u003c')}</script>
+<script type="application/json" id="data">${JSON.stringify({ speed: h.speed, questions: h.questions, lang: t.lang, pause: h.pause, play: h.play, names: { db: h.db, desk: h.desk, ...Object.fromEntries(sections.map((x) => [x.id, x[t.lang]])) }, views: Object.fromEntries(Object.entries(views).map(([k, v]) => [k, { ...v, files: Object.fromEntries(['day', 'dusk', 'tint', 'l0', 'l1', 'l2', 'geo'].map((n) => [n, `${up}${hashed(`assets/scene/${k}-${n}.jpg`)}`])) }])) }).replaceAll('<', '\\u003c')}</script>
 <script src="${up}assets/site.js?v=${version('assets/site.js')}" defer></script>`;
   } });
 }
@@ -156,14 +161,15 @@ function work(t, id) {
     const visual = p.image
       ? `<figure class="visual${p.portrait ? ' portrait' : ''}">${shot(p, up, false)}<figcaption>${esc(p.imageNote)}</figcaption></figure>`
       : figs[id] ? `<div class="visual">${figs[id](t.featured[id])}</div>` : '';
-    return `<header class="chead"><div class="wrap"><h1>${esc(p.name)}</h1><p class="line">${esc(p.line)}</p>${p.links ? `<p class="links">${p.links.map(([a, b], i) => `<a class="btn${i ? ' quiet' : ''}" href="${b}">${esc(a)}</a>`).join('')}</p>` : ''}</div></header>
+    const opening = FILMS[id] ? `<div class="wrap opening">${film(id, t, up)}</div>` : '';
+    return `<header class="chead"><div class="wrap"><h1>${esc(p.name)}</h1><p class="line">${esc(p.line)}</p>${p.links ? `<p class="links">${p.links.map(([a, b], i) => `<a class="btn${i ? ' quiet' : ''}" href="${b}">${esc(a)}</a>`).join('')}</p>` : ''}</div>${opening}</header>
 <div class="wrap cbody">
   <dl class="facts" aria-label="${esc(t.ui.facts)}">${p.facts(counts).map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
   ${visual}
   ${p.sections.map(block).join('\n  ')}
   <dl class="numbers">${p.numbers.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
   <nav class="pn"><a href="../#work">${esc(t.ui.back)}</a><a class="nx" href="${nextId}.html"><span>${esc(t.ui.next)}</span><u>${esc(t.projects[nextId].name)}</u></a></nav>
-</div>`;
+</div>${FILMS[id] ? `\n<script src="${up}assets/site.js?v=${version('assets/site.js')}" defer></script>` : ''}`;
   } });
 }
 
@@ -188,7 +194,7 @@ function check() {
     if (/undefined|\[object/.test(html)) errors.push(`${f}: missing content`);
     if (/[\w.]+@[\w-]+\.\w|\.ts\.net/.test(html)) errors.push(`${f}: looks like an e-mail or a private host`);
     if (!f.endsWith('.html')) continue;
-    for (const [, href] of html.matchAll(/(?:href|src)="([^"]*)"/g)) {
+    for (const [, href] of html.matchAll(/(?:href|src|poster|srcset)="([^"]*)"/g)) {
       if (/^(https?:|#)/.test(href)) continue;
       const [path] = href.split(/[?#]/);
       let target = normalize(path.startsWith('/') ? path.slice(1) || '.' : join(dirname(f), path));
