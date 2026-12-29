@@ -12,9 +12,19 @@
     if (calm) b.textContent = b.dataset.on;
     b.hidden = !calm && b.classList.contains('go');
     b.addEventListener('click', () => {
-      try { localStorage.setItem('motion', calm ? 'on' : 'off'); location.reload(); } catch { b.hidden = true; }
+      const next = calm ? 'on' : 'off';
+      try {
+        localStorage.setItem('motion', next);
+        if (!b.classList.contains('go')) sessionStorage.setItem('back', '1');
+        location.reload();
+      } catch { location.search = `?motion=${next}`; }
     });
   });
+
+  try {
+    if (sessionStorage.getItem('back')) document.querySelector('.small .anim').focus({ preventScroll: true }); // the keyboard stays where it was
+    sessionStorage.removeItem('back');
+  } catch { /* no storage */ }
 
   // Films: play once when they come into view, again on hover. Nothing loads before that.
   const films = [...document.querySelectorAll('.film video')];

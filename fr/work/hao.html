@@ -20,8 +20,8 @@
 <meta name="theme-color" content="#1d2f6f">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
-<script>(function (r, m) { try { m = localStorage.getItem('motion') } catch (e) {} r.classList.add((m ? m === 'on' : !matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'full' : 'calm') })(document.documentElement)</script>
-<link rel="stylesheet" href="../../assets/site.css?v=6530c35b">
+<script>(function (r, m) { try { m = localStorage.getItem('motion') } catch (e) { m = (location.search.match(/motion=(\w+)/) || [])[1] } r.classList.add((m ? m === 'on' : !matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'full' : 'calm') })(document.documentElement)</script>
+<link rel="stylesheet" href="../../assets/site.css?v=b3a759cb">
 </head>
 <body class="case">
 <a class="skip" href="#main">Aller au contenu</a>

@@ -58,7 +58,7 @@ function page(t, { path, title, description, body, cls = '' }) {
 <meta name="theme-color" content="#1d2f6f">
 <link rel="icon" href="${up}assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="${up}assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
-<script>(function (r, m) { try { m = localStorage.getItem('motion') } catch (e) {} r.classList.add((m ? m === 'on' : !matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'full' : 'calm') })(document.documentElement)</script>
+<script>(function (r, m) { try { m = localStorage.getItem('motion') } catch (e) { m = (location.search.match(/motion=(\\w+)/) || [])[1] } r.classList.add((m ? m === 'on' : !matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'full' : 'calm') })(document.documentElement)</script>
 <link rel="stylesheet" href="${up}assets/site.css?v=${version('assets/site.css')}">
 </head>
 <body class="${cls}">
@@ -142,7 +142,7 @@ function home(t) {
   <div class="wrap">
     <h1 class="name"><span>Martin</span> <span>Bouvet</span></h1>
     <div class="say"><p class="lede">${esc(h.title).replace(/\S+-\S+/g, '<span class="nb">$&</span>')}</p>
-    <p class="intro">${esc(h.intro(counts))}</p></div>
+    <p class="intro">${esc(h.intro(counts))}</p><button type="button" class="anim go" data-on="${esc(t.ui.animate)}" hidden>${esc(t.ui.animate)}</button></div>
     <div class="ask" role="group" aria-label="${esc(h.pick)}">${h.questions.map((q, i) => `<button type="button" data-q="${i}" aria-pressed="false">${esc(q.q)}</button>`).join('')}<p class="tiny">${esc(h.note.split(/(?<=\.) /)[0])}</p></div>
     <div class="out">
       <p class="idle">${esc(h.idle)}</p>
@@ -151,9 +151,9 @@ function home(t) {
     </div>
   </div>
   <button type="button" class="pause" id="pause" hidden>${esc(h.pause)}</button>
-  <button type="button" class="anim go" data-on="${esc(t.ui.animate)}" hidden>${esc(t.ui.animate)}</button>
 </section>
-${trip(t, up)}</div>
+${trip(t, up)}
+<div class="offer"><button type="button" class="anim go" data-on="${esc(t.ui.animate)}" hidden>${esc(t.ui.animate)}</button></div></div>
 <div class="dusk">
 <section class="wrap featured" id="work">
   <div class="lead"><h2>${esc(t.featured.title)}</h2><p>${esc(t.featured.intro)}</p></div>
